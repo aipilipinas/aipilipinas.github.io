@@ -3,60 +3,75 @@ layout: splash
 permalink: /
 hidden: true
 header:
-  overlay_color: "#8B1A1A"
-  overlay_filter: "0.65"
   overlay_image: /assets/images/hero-bg.jpg
+  overlay_filter: "linear-gradient(135deg, rgba(139, 26, 26, 0.88), rgba(107, 18, 18, 0.72))"
   actions:
-    - label: "Join the Community"
-      url: "/community/"
-    - label: "Explore Programs"
-      url: "/programs/"
-excerpt: "Empowering Filipinos through Artificial Intelligence.<br />Community · Education · Innovation."
+    - label: "Join the community"
+      url: "/join/"
+    - label: "See events"
+      url: "/events/"
+excerpt: "A community advancing AI in the Philippines. Learn, build and meet people who share your curiosity."
 
 intro:
   - excerpt: >
-      AI Pilipinas is a grassroots community of Filipino AI practitioners, researchers,
-      students, and enthusiasts. We believe every Filipino deserves access to AI knowledge
-      and the opportunity to shape how AI develops in the Philippines.
+      AI Pilipinas is a community of Filipino developers, researchers, students and
+      enthusiasts working to advance AI in the Philippines: helping people upskill,
+      connecting academia and industry, and sharing what we learn along the way.
 
 feature_row:
   - image_path: /assets/images/feature-community.jpg
-    alt: "Community"
-    title: "Community"
-    excerpt: "Connect with thousands of Filipino AI enthusiasts, researchers, and practitioners across the country."
-    url: "/community/"
-    btn_label: "Meet the Community"
+    alt: "Community members at an AI Pilipinas meetup"
+    title: "Join us"
+    excerpt: "Meet Filipinos who are learning and building with AI, online and at chapter meetups. Beginners are welcome."
+    url: "/join/"
+    btn_label: "How to join"
     btn_class: "btn--primary"
   - image_path: /assets/images/feature-programs.jpg
-    alt: "Programs"
-    title: "Programs & Learning"
-    excerpt: "Free workshops, bootcamps, and learning resources — from AI basics to advanced machine learning."
-    url: "/programs/"
-    btn_label: "View Programs"
+    alt: "A participant writing on a whiteboard during a workshop"
+    title: "Learn with us"
+    excerpt: "Talks, hands-on workshops and hackathons that take you from AI basics to building real projects."
+    url: "/about/#what-we-do"
+    btn_label: "What we do"
     btn_class: "btn--primary"
   - image_path: /assets/images/feature-events.jpg
-    alt: "Events"
+    alt: "Attendees of an AI Pilipinas community event"
     title: "Events"
-    excerpt: "Meetups, conferences, and hackathons happening across the Philippines. Join us in person or online."
+    excerpt: "Meetups, workshops and masterclasses in Manila, Cebu and online. Come say hi."
     url: "/events/"
-    btn_label: "See Events"
+    btn_label: "See events"
     btn_class: "btn--primary"
 
-feature_row2:
-  - image_path: /assets/images/about-bg.jpg
-    alt: "About AI Pilipinas"
-    title: "About AI Pilipinas"
-    excerpt: >
-      Founded to bridge the gap between AI technology and Filipino communities,
-      AI Pilipinas has grown into one of the most active AI communities in Southeast Asia.
-      Our mission: make AI accessible, inclusive, and beneficial for all Filipinos.
-    url: "/about/"
-    btn_label: "Our Story"
-    btn_class: "btn--primary"
 ---
 
 {% include feature_row id="intro" type="center" %}
 
 {% include feature_row %}
 
-{% include feature_row id="feature_row2" type="left" %}
+<section class="ap-section">
+  <div class="ap-section__head">
+    <div>
+      <span class="ap-section__eyebrow">Mga Kaganapan</span>
+      <h2 class="ap-section__title">Events</h2>
+    </div>
+    <a class="ap-section__more" href="{{ '/events/' | relative_url }}">All events</a>
+  </div>
+  {% include events-list.html when="upcoming" limit=3 fallback="past" %}
+</section>
+
+<section class="ap-section">
+  <div class="ap-section__head">
+    <div>
+      <span class="ap-section__eyebrow">Balita</span>
+      <h2 class="ap-section__title">Latest news</h2>
+    </div>
+    <a class="ap-section__more" href="{{ '/news/' | relative_url }}">All news</a>
+  </div>
+  {% include latest-posts.html limit=3 %}
+</section>
+
+<section class="ap-cta">
+  <h2>Tara, sali ka na!</h2>
+  <p>Joining is free and open to every Filipino curious about AI: students, builders, researchers and complete beginners.</p>
+  <a class="btn" href="{{ '/join/' | relative_url }}">Join the community</a>
+  <a class="btn btn--ghost" href="https://www.facebook.com/aipilipinas" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Follow on Facebook</a>
+</section>

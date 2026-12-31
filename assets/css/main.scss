@@ -1,207 +1,113 @@
 ---
+# Front matter tells Jekyll to process this file with Sass
 ---
+
+// =============================================================
+// AI Pilipinas — theme overrides for Minimal Mistakes
+// Brand palette: deep red + warm cream + gold accent (unchanged)
+// =============================================================
+
+// ---- 1. Brand tokens ----------------------------------------
+$primary-red:    #8B1A1A;
+$primary-red-dk: #6B1212;
+$primary-red-lt: #A83232;
+$cream:          #FDF6EC;
+$cream-dark:     #F0E8D5;
+$cream-light:    #FFFBF5;
+$text-dark:      #1A1208;
+$text-mid:       #4A3728;
+$gold-accent:    #C9913A;
+$gold-text:      #8A5A14;  // gold for small text on cream: passes WCAG AA
+$on-red:         #FFF8EE;
+
+// ---- 2. Feed the tokens into the theme's own variables -------
+// (Must be set BEFORE the theme import; theme vars use !default.)
+$background-color:        $cream;
+$text-color:              $text-dark;
+$primary-color:           $primary-red;
+$link-color:              $primary-red;
+$link-color-hover:        $primary-red-dk;
+$link-color-visited:      $primary-red-dk;
+$masthead-link-color:     $on-red;
+$masthead-link-color-hover: $cream-dark;
+$navicon-link-color-hover: $cream-dark;
+$footer-background-color: $primary-red;
+$border-color:            $cream-dark;
+$code-background-color:   $cream-dark;
+$border-radius:           8px;
+$box-shadow:              0 2px 6px rgba(26, 18, 8, 0.08);
 
 @import "minimal-mistakes/skins/default";
 @import "minimal-mistakes";
 
-$primary-red:    #8B1A1A;
-$primary-red-dk: #6B1212;
-$cream:          #FDF6EC;
-$cream-dark:     #F0E8D5;
-$text-dark:      #1A1208;
-$text-mid:       #4A3728;
-$gold-accent:    #C9913A;
-
-body {
-  background-color: $cream;
-  color: $text-dark;
+// ---- 3. Mixins ---------------------------------------------------
+@mixin card {
+  background: $cream-light;
+  border: 1px solid $cream-dark;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(26, 18, 8, 0.04), 0 4px 16px rgba(26, 18, 8, 0.06);
 }
 
-.masthead {
-  background-color: $primary-red !important;
-  border-bottom: none;
-
-  a, .masthead__menu-item a {
-    color: #FFF8EE !important;
-    &:hover { color: $cream-dark !important; }
-  }
-
-  .site-title {
-    color: #FFF8EE !important;
-    font-weight: 700;
+@mixin card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 4px rgba(26, 18, 8, 0.06), 0 12px 28px rgba(26, 18, 8, 0.12);
   }
 }
 
-.greedy-nav {
-  background: $primary-red !important;
+// ---- 4. Base -----------------------------------------------------
+body { background-color: $cream; color: $text-dark; }
 
-  a { color: #F0E0C8 !important; }
-
-  .visible-links a:before { background: #F0E0C8; }
-
-  button {
-    color: #F0E0C8;
-    background: transparent;
-    border: none;
-  }
-}
-
-/* Fix: hide search box overlay in nav */
-.search__toggle { display: none; }
-.greedy-nav .search { display: none; }
-
-/* Fix: center hero text */
-.page__hero--overlay .wrapper {
-  text-align: center;
-}
-
-.page__hero--overlay .page__lead,
-.page__hero--overlay .page__excerpt {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 640px;
-}
-
-.page__hero--overlay {
-  background-color: $primary-red;
-
-  .page__title,
-  .page__meta,
-  .page__lead {
-    color: #FFF8EE;
-    text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
-  }
-}
-
-a {
+h1, h2, h3, h4 { color: $text-dark; letter-spacing: -0.01em; }
+.page__content h2 {
   color: $primary-red;
-  &:hover { color: $primary-red-dk; }
-  &:visited { color: darken($primary-red, 10%); }
+  border-bottom: 2px solid $cream-dark;
+  padding-bottom: 0.4em;
 }
-
-.btn--primary {
-  background-color: $primary-red !important;
-  border-color: $primary-red !important;
-  color: #FFF8EE !important;
-  &:hover {
-    background-color: $primary-red-dk !important;
-    border-color: $primary-red-dk !important;
-  }
-}
-
-/* Fix: feature card headings red */
-.feature__item h2 {
-  color: $primary-red !important;
-}
-
-.feature__item .btn {
-  background-color: $primary-red !important;
-  border-color: $primary-red !important;
-  color: #FFF8EE !important;
-  &:hover {
-    background-color: $primary-red-dk !important;
-    border-color: $primary-red-dk !important;
-  }
-}
-
 .page__title { color: $primary-red; }
-
-.toc__menu a { color: $text-mid; &:hover { color: $primary-red; } }
-.toc .nav__title { background: $primary-red; color: #FFF8EE; }
-
-.author__name { color: $primary-red; }
-
-.page__footer {
-  background-color: $primary-red;
-  color: #FFF8EE;
-  a { color: $cream-dark; &:hover { color: #FFF; } }
-  footer { color: #FFF8EE; }
-}
-
-.pagination--pager {
-  color: $primary-red;
-  border-color: $primary-red;
-  &:hover { background: $primary-red; color: #FFF8EE; }
-}
-
-.page__taxonomy-item a {
-  color: $primary-red;
-  border-color: $primary-red;
-  &:hover { background: $primary-red; color: #FFF8EE; }
-}
-
-.archive__item-title a {
-  color: $primary-red;
-  &:hover { color: $primary-red-dk; }
-}
 
 hr { border-color: $cream-dark; }
 
-blockquote {
-  border-left: 4px solid $gold-accent;
-  background: $cream-dark;
-  color: $text-mid;
-  border-radius: 0;
+::selection { background: $primary-red; color: $on-red; }
+
+// ---- 5. Masthead / navigation ----------------------------------
+.masthead {
+  background-color: $primary-red;
+  border-bottom: 3px solid $gold-accent;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  &__inner-wrap { padding: 0.75em 1em; }
+
+  &__menu-item a { color: $on-red; font-weight: 600; }
 }
 
-table {
-  th { background: $primary-red; color: #FFF8EE; }
-  tr:nth-child(even) td { background: $cream-dark; }
-}
+.greedy-nav {
+  background: $primary-red;
 
-.notice--primary {
-  background: lighten($primary-red, 55%);
-  border-left: 4px solid $primary-red;
-  border-radius: 0;
-}
+  a { color: $on-red; }
+  a:hover { color: $cream-dark; }
+  .visible-links a:before { background: $gold-accent; height: 3px; }
 
-/* Fix: About section heading red */
-.feature__item--left h2,
-.feature__item--right h2 {
-  color: $primary-red !important;
-}
+  button { background: transparent; color: $on-red; }
+  .navicon,
+  .navicon:before,
+  .navicon:after { background: $on-red; }
 
-/* Fix: reduce gap above About section */
-.feature__wrapper {
-  margin-bottom: 0;
-}
-
-/* Fix: footer social icons all cream, no brand colors */
-.page__footer {
-  .social-icons .svg-inline--fa,
-  .social-icons .fab,
-  .social-icons .fas,
-  .social-icons svg {
-    color: #FFF8EE !important;
-    fill: #FFF8EE !important;
-  }
-
-  /* Fix: social link labels normal case */
-  .author__urls a,
-  footer a {
-    text-transform: none !important;
-    font-variant: normal !important;
-    letter-spacing: normal !important;
+  .hidden-links {
+    background: $cream-light;
+    border-color: $cream-dark;
+    a { color: $text-dark; &:hover { color: $primary-red; background: $cream-dark; } }
   }
 }
 
-/* Fix: footer follow links normal case not uppercase */
-.page__footer-follow .social-icons li a {
-  text-transform: none !important;
-}
-
-.page__footer-follow li {
-  text-transform: none !important;
-  font-variant: normal !important;
-}
-
-/* Fix 1: Replace site title text with horizontal logo image */
+// Replace site-title text with the horizontal logo (logo unchanged)
 .site-title {
-  background-image: url('/assets/images/ai-pilipinas-logo-horizontal.png');
-  background-repeat: no-repeat;
+  background: url('/assets/images/ai-pilipinas-logo-horizontal.png') no-repeat left center;
   background-size: contain;
-  background-position: left center;
   display: inline-block;
   width: 180px;
   height: 40px;
@@ -209,40 +115,850 @@ table {
   overflow: hidden;
 }
 
-/* Fix 2: Hero text readability — stronger text shadow */
+// Search is disabled site-wide
+.search__toggle,
+.greedy-nav .search { display: none; }
+
+// ---- 6. Page heroes ---------------------------------------------
 .page__hero--overlay {
+  background-color: $primary-red;
+  padding: 4.5em 0 3.5em;
+
+  .wrapper { text-align: center; }
+
   .page__title {
-    text-shadow: 2px 2px 8px rgba(0,0,0,0.85), 0 0 20px rgba(0,0,0,0.6) !important;
-    font-weight: 700;
+    color: $on-red;
+    font-weight: 800;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
   }
-  .page__lead {
-    text-shadow: 1px 1px 6px rgba(0,0,0,0.9), 0 0 16px rgba(0,0,0,0.7) !important;
+
+  .page__lead,
+  .page__excerpt {
+    color: $on-red;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
     font-weight: 500;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  .page__meta { color: $cream-dark; }
+
+  // Hero buttons: solid cream primary, outlined secondary
+  .btn {
+    border-radius: 999px;
+    padding: 0.75em 1.6em;
+    margin: 0.35em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    background: transparent;
+    color: $on-red;
+    border: 2px solid $on-red;
+    &:visited { color: $on-red; }
+    &:hover { background: $on-red; color: $primary-red; transform: translateY(-1px); }
+  }
+  .btn:first-of-type {
+    background: $on-red;
+    color: $primary-red;
+    &:hover { background: $gold-accent; border-color: $gold-accent; color: $text-dark; }
   }
 }
 
-/* Fix 3: Both hero buttons — outlined white, matching Explore Programs style */
-.page__hero--overlay .btn,
-.page__hero--overlay .btn:visited,
-.page__hero--overlay .btn:active,
-.page__hero--overlay .btn:focus,
-.page__hero--overlay .btn:first-of-type,
-.page__hero--overlay .btn:first-of-type:visited,
-.page__hero--overlay .btn:first-of-type:active,
-.page__hero--overlay .btn:first-of-type:focus,
-.page__hero--overlay .btn:last-of-type,
-.page__hero--overlay .btn:last-of-type:visited,
-.page__hero--overlay .btn:last-of-type:active,
-.page__hero--overlay .btn:last-of-type:focus {
-  background: transparent !important;
-  color: #FFF8EE !important;
-  border: 2px solid #FFF8EE !important;
-  text-decoration: none !important;
+// Homepage hero is taller
+.layout--splash .page__hero--overlay { padding: 7em 0 6em; }
+.layout--splash .page__hero--overlay .page__title {
+  font-size: 2.4em;
+  @include breakpoint($medium) { font-size: 3.4em; }
 }
 
-.page__hero--overlay .btn:hover {
-  background: #FFF8EE !important;
-  color: $primary-red !important;
-  border-color: #FFF8EE !important;
+.page__hero-caption {
+  background: rgba(0, 0, 0, 0.35);
+  color: $on-red;
 }
 
+// ---- 7. Buttons -------------------------------------------------
+.btn { border-radius: 999px; font-weight: 600; }
+
+.btn--primary {
+  background-color: $primary-red;
+  border: 2px solid $primary-red;
+  color: $on-red;
+  &:visited { color: $on-red; }
+  &:hover { background-color: $primary-red-dk; border-color: $primary-red-dk; color: $on-red; }
+}
+
+.btn--outline-red {
+  background: transparent;
+  border: 2px solid $primary-red;
+  color: $primary-red;
+  &:visited { color: $primary-red; }
+  &:hover { background: $primary-red; color: $on-red; }
+}
+
+// ---- 8. Feature rows (homepage cards) --------------------------
+.feature__wrapper {
+  border-bottom: none;
+  margin-bottom: 1em;
+}
+
+// Three-up cards
+.feature__wrapper .feature__item:not(.feature__item--left):not(.feature__item--right):not(.feature__item--center) {
+  @include card;
+  @include card-hover;
+  overflow: hidden;
+  padding: 0;
+
+  .archive__item-teaser {
+    border-radius: 0;
+    img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  }
+  .archive__item-body { padding: 1.25em 1.5em 1.5em; }
+}
+
+.feature__item h2,
+.feature__item .archive__item-title {
+  color: $primary-red;
+  margin-top: 0.5em;
+}
+
+.feature__item .btn {
+  background-color: $primary-red;
+  border-color: $primary-red;
+  color: $on-red;
+  &:hover { background-color: $primary-red-dk; border-color: $primary-red-dk; }
+}
+
+// Intro statement
+.feature__item--center .archive__item-excerpt {
+  font-size: 1.15em;
+  line-height: 1.7;
+  color: $text-mid;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+// Image-left "About" row
+.feature__item--left,
+.feature__item--right {
+  @include card;
+  padding: 1.5em;
+  .archive__item-teaser img { border-radius: 10px; }
+  h2 { color: $primary-red; }
+}
+
+// ---- 9. Homepage sections (custom) ------------------------------
+.ap-section {
+  margin: 3.5em 0;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5em 1em;
+    margin-bottom: 1.25em;
+  }
+
+  &__eyebrow {
+    display: block;
+    color: $gold-text;
+    font-size: 0.75em;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0.15em 0 0;
+    color: $text-dark;
+    font-size: 1.75em;
+  }
+
+  &__more {
+    font-weight: 700;
+    text-decoration: none;
+    &:after { content: " →"; }
+  }
+}
+
+// Call-to-action band
+.ap-cta {
+  background: linear-gradient(135deg, $primary-red 0%, $primary-red-dk 100%);
+  color: $on-red;
+  border-radius: 16px;
+  padding: 2.75em 2em;
+  margin: 3.5em 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid $gold-accent;
+
+  h2 { color: $on-red; margin-top: 0; border: none; }
+  p { color: $cream-dark; max-width: 620px; margin: 0 auto 1.5em; }
+
+  .btn {
+    margin: 0.3em;
+    background: $on-red;
+    border: 2px solid $on-red;
+    color: $primary-red;
+    &:hover { background: $gold-accent; border-color: $gold-accent; color: $text-dark; }
+  }
+  .btn--ghost {
+    background: transparent;
+    color: $on-red;
+    &:visited { color: $on-red; }
+    &:hover { background: $on-red; color: $primary-red; }
+  }
+}
+
+// ---- 10. Event cards -------------------------------------------
+.ap-events {
+  display: grid;
+  gap: 1.25em;
+  margin: 1.5em 0 2em;
+}
+
+.ap-event {
+  @include card;
+  @include card-hover;
+  display: flex;
+  gap: 1.25em;
+  padding: 1.25em 1.5em;
+  align-items: flex-start;
+
+  &__date {
+    flex: 0 0 4.5em;
+    text-align: center;
+    background: $primary-red;
+    color: $on-red;
+    border-radius: 10px;
+    padding: 0.6em 0.4em;
+    line-height: 1.1;
+    border-bottom: 3px solid $gold-accent;
+  }
+  &__month { display: block; font-size: 0.7em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  &__day   { display: block; font-size: 1.7em; font-weight: 800; }
+  &__year  { display: block; font-size: 0.65em; opacity: 0.85; }
+  &__recurring { display: block; font-size: 1.4em; padding: 0.2em 0; }
+
+  &__body { flex: 1; min-width: 0; }
+  &__title {
+    margin: 0.25em 0 0.35em;
+    font-size: 1.15em;
+    color: $text-dark;
+    border: none;
+  }
+  &__meta {
+    margin: 0 0 0.6em;
+    font-size: 0.8em;
+    color: $text-mid;
+    i { color: $primary-red; margin-right: 0.25em; }
+    span { margin-right: 1em; white-space: nowrap; }
+  }
+  &__desc { margin: 0 0 0.75em; font-size: 0.9em; }
+
+  &--past { opacity: 0.92; }
+  &--past &__date { background: $text-mid; }
+
+  &--draft {
+    border-style: dashed;
+    border-color: $gold-accent;
+  }
+}
+
+.ap-badge {
+  display: inline-block;
+  font-size: 0.65em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  background: $cream-dark;
+  color: $primary-red;
+  margin-right: 0.35em;
+
+  &--draft { background: $gold-accent; color: $text-dark; }
+}
+
+.ap-empty {
+  @include card;
+  padding: 1.5em;
+  text-align: center;
+  color: $text-mid;
+}
+
+// ---- 11. Chapters / generic card grid --------------------------
+.ap-grid {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  margin: 1.25em 0 2em;
+}
+
+.ap-card {
+  @include card;
+  @include card-hover;
+  padding: 1.25em 1.4em;
+
+  h3, h4 { margin: 0 0 0.35em; color: $primary-red; border: none; }
+  p { margin: 0; font-size: 0.88em; color: $text-mid; }
+  i.ap-card__icon { font-size: 1.5em; color: $gold-accent; margin-bottom: 0.5em; display: block; }
+}
+
+// ---- 12. News / archive grid -----------------------------------
+.grid__wrapper .grid__item,
+.entries-grid .grid__item {
+  .archive__item {
+    @include card;
+    @include card-hover;
+    overflow: hidden;
+    padding-bottom: 1em;
+  }
+  .archive__item-teaser {
+    border-radius: 0;
+    img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  }
+  .archive__item-title,
+  .archive__item-excerpt,
+  .page__meta { padding: 0 1rem; }
+}
+
+.archive__item-title a { color: $primary-red; text-decoration: none; &:hover { color: $primary-red-dk; } }
+
+.layout--home .archive .list__item .archive__item {
+  @include card;
+  padding: 1.25em 1.5em;
+  margin-bottom: 1.25em;
+}
+
+// ---- 13. Content elements --------------------------------------
+blockquote {
+  border-left: 4px solid $gold-accent;
+  background: $cream-dark;
+  color: $text-mid;
+  border-radius: 0 8px 8px 0;
+  padding: 0.75em 1.25em;
+  font-style: normal;
+}
+
+table {
+  @include card;
+  display: table;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 0.85em;
+
+  th { background: $primary-red; color: $on-red; border: none; }
+  td { border-bottom: 1px solid $cream-dark; }
+  tr:nth-child(even) td { background: $cream; }
+  tr:last-child td { border-bottom: none; }
+}
+
+.notice--primary {
+  background: lighten($primary-red, 60%);
+  border-left: 4px solid $primary-red;
+  border-radius: 0 8px 8px 0;
+}
+
+.notice--warning {
+  background: lighten($gold-accent, 38%);
+  border-left: 4px solid $gold-accent;
+  border-radius: 0 8px 8px 0;
+}
+
+// Sidebar TOC
+.toc {
+  @include card;
+  overflow: hidden;
+  .nav__title { background: $primary-red; color: $on-red; }
+}
+.toc__menu a { color: $text-mid; &:hover { color: $primary-red; } }
+.toc__menu li > a.active { color: $primary-red; font-weight: 700; }
+
+.author__name { color: $primary-red; }
+
+// Taxonomy / pagination
+.page__taxonomy-item {
+  border-radius: 999px;
+  border-color: $primary-red;
+  color: $primary-red;
+  &:hover { background: $primary-red; color: $on-red; }
+}
+
+.pagination--pager {
+  color: $primary-red;
+  border-color: $primary-red;
+  &:hover { background: $primary-red; color: $on-red; }
+}
+
+.pagination li a.current { background: $primary-red; color: $on-red; }
+
+// ---- 14. Footer ------------------------------------------------
+.page__footer {
+  background-color: $primary-red;
+  border-top: 4px solid $gold-accent;
+  color: $on-red;
+  margin-top: 4em;
+
+  footer { color: $on-red; }
+  a { color: $cream-dark; &:hover { color: #FFF; } }
+
+  .page__footer-copyright { color: $cream-dark; }
+
+  .social-icons {
+    .svg-inline--fa, .fab, .fas, svg { color: $on-red; fill: $on-red; }
+  }
+}
+
+.page__footer-follow {
+  li,
+  .social-icons li a {
+    text-transform: none;
+    font-variant: normal;
+    letter-spacing: normal;
+  }
+}
+
+// ---- 15. Small-screen tweaks ----------------------------------
+@media (max-width: 600px) {
+  .ap-cta { padding: 2em 1.25em; }
+}
+
+// ---- 16. Polish fixes -----------------------------------------
+.page__content .ap-section__title,
+.ap-event__title,
+.ap-card h3,
+.ap-cta h2 { border-bottom: none; padding-bottom: 0; }
+
+.page__hero--overlay .btn { text-shadow: none; }
+
+// Keep long lines from forcing horizontal scroll on phones
+.page__hero--overlay .page__lead { overflow-wrap: anywhere; }
+body { overflow-x: clip; } // clip (not hidden) keeps the sticky masthead working
+
+
+// =============================================================
+// 17. Layout v2 — fixes from the multi-viewport audit
+// Breakpoints follow the theme: 600 (small), 768 (medium), 1024 (large), 1280 (x-large)
+// =============================================================
+
+$space-section:    4rem;
+$space-section-sm: 2.5rem;
+
+// -- Sticky header must not cover anchor targets (TOC links) ----
+.page__content h2,
+.page__content h3,
+.ap-section { scroll-margin-top: 90px; }
+
+// -- A. Centre single-column pages (no left author sidebar) -----
+@media (min-width: 64em) {
+  .layout--single .page,
+  .layout--home .page,
+  .layout--podcast .page {
+    float: none;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1040px;
+    padding-inline-end: 0;
+  }
+  // Pages with a table of contents: content left, TOC right, centred as a unit
+  .layout--single .page:has(.sidebar__right) { padding-inline-end: 260px; }
+  .layout--single .sidebar__right { width: 240px; margin-inline-end: -260px; }
+  .wide .page { max-width: 1040px; }
+}
+@media (min-width: 80em) {
+  .layout--single .page:has(.sidebar__right) { padding-inline-end: 280px; }
+  .layout--single .sidebar__right { width: 260px; margin-inline-end: -280px; }
+}
+// Article body: comfortable reading width
+.layout--single .page__inner-wrap { max-width: 760px; }
+.layout--single.wide .page__inner-wrap,
+.layout--home .page__inner-wrap { max-width: none; }
+
+// -- B. Card grids: CSS grid instead of floats (fixes the CTA overlap) --
+.grid__wrapper,
+.entries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 0;
+
+  &::after { content: none; }
+
+  .grid__item {
+    float: none;
+    width: auto;
+    margin: 0;
+    clear: none;
+    &:nth-child(n) { margin: 0; clear: none; }
+
+    .archive__item { height: 100%; display: flex; flex-direction: column; }
+    .archive__item-teaser { max-height: none; }
+    .archive__item-excerpt { display: block; font-size: 0.8em; }
+  }
+}
+.page__related .grid__wrapper { margin-top: 1rem; }
+.ap-cta { clear: both; }
+
+// -- C. Feature cards: even heights, aligned buttons -----------
+.feature__wrapper {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 0 $space-section;
+  &::after { content: none; }
+
+  @media (min-width: 56.25em) { grid-template-columns: repeat(3, 1fr); }
+
+  .feature__item {
+    float: none;
+    width: auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .feature__item .archive__item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .feature__item .archive__item-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .feature__item .archive__item-body p:last-child { margin-top: auto; margin-bottom: 0; }
+  .feature__item .btn { white-space: nowrap; }
+}
+
+// 600–900px: each card is horizontal (image left, text right), one per row
+@media (min-width: 37.5em) and (max-width: 56.24em) {
+  .feature__wrapper .feature__item:not(.feature__item--left):not(.feature__item--right):not(.feature__item--center) .archive__item {
+    flex-direction: row;
+  }
+  .feature__wrapper .feature__item:not(.feature__item--left):not(.feature__item--right):not(.feature__item--center) .archive__item-teaser {
+    flex: 0 0 40%;
+    img { height: 100%; aspect-ratio: auto; }
+  }
+}
+
+// Intro statement and the image-left About row span the full width
+.feature__wrapper:has(.feature__item--center),
+.feature__wrapper:has(.feature__item--left) { grid-template-columns: 1fr; }
+.feature__item--center { text-align: center; }
+.feature__item--left .archive__item {
+  @media (min-width: 48em) {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    .archive__item-teaser { flex: 0 0 42%; margin-bottom: 0; }
+  }
+}
+
+// -- D. One vertical rhythm for homepage sections --------------
+.ap-section,
+.ap-cta { margin: 0 0 $space-section; }
+.layout--splash .page__content > :first-child { margin-top: $space-section; }
+.page__content h2 { margin-top: 2.25em; }
+.page__content > h2:first-child,
+.page__content > p:first-child + h2 { margin-top: 1em; }
+@media (max-width: 37.49em) {
+  .ap-section, .ap-cta, .feature__wrapper { margin-bottom: $space-section-sm; }
+  .layout--splash .page__content > :first-child { margin-top: $space-section-sm; }
+}
+
+// -- E. Event cards on phones: compact date pill, stacked meta -
+@media (max-width: 37.49em) {
+  .ap-event {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.1rem;
+  }
+  .ap-event__date {
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+    padding: 0.3em 0.75em;
+    border-radius: 999px;
+    border-bottom-width: 2px;
+  }
+  .ap-event__month, .ap-event__year { font-size: 0.7em; }
+  .ap-event__day { font-size: 1em; }
+  .ap-event__recurring { font-size: 0.8em; padding: 0; }
+  .ap-event__meta span { display: block; white-space: normal; margin: 0 0 0.2em; }
+}
+
+// -- F. Tables: scroll sideways on phones rather than squash ---
+@media (max-width: 37.49em) {
+  .page__content table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+// -- G. Icon lists (replace emoji bullets) ---------------------
+.ap-icon-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5em 0 1em;
+  li { margin: 0.25em 0; display: flex; gap: 0.6em; align-items: baseline; }
+  i { color: $primary-red; width: 1.1em; text-align: center; flex: none; }
+}
+
+// Program / contact cards reuse .ap-card; make text left-aligned and buttons sit at the bottom
+.ap-card { display: flex; flex-direction: column; }
+.ap-card .btn { margin-top: auto; align-self: flex-start; }
+.ap-card p + .btn { margin-top: 1em; }
+
+// -- H. Footer aligned with content, with page links -----------
+.page__footer {
+  footer {
+    max-width: 1040px;
+    margin-inline: auto;
+    padding-inline: 1em;
+  }
+  .page__footer-follow { text-align: left; }
+}
+.ap-footer-nav {
+  list-style: none;
+  margin: 0 0 1em;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.25em;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+// -- I. Podcast ------------------------------------------------
+.ap-episode-feature {
+  @include card;
+  overflow: hidden;
+  margin: 0 0 $space-section-sm;
+
+  .responsive-video-container { margin: 0; }
+  &__body { padding: 1.25rem 1.5rem 1.5rem; }
+  &__kicker {
+    color: $gold-text;
+    font-size: 0.75em;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  &__title { margin: 0.25em 0 0.4em; border: none; padding: 0; }
+}
+
+.ap-episodes {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin: 1rem 0 2rem;
+}
+
+.ap-episode {
+  @include card;
+  @include card-hover;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  &__thumb {
+    position: relative;
+    display: block;
+    img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    &::after {
+      content: "\25B6";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      width: 3rem; height: 3rem;
+      border-radius: 50%;
+      background: rgba(139, 26, 26, 0.9);
+      color: $on-red;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+  }
+  &__body { padding: 1rem 1.25rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+  &__num { color: $gold-text; font-size: 0.7em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  &__title { margin: 0.2em 0 0.4em; font-size: 1.05em; border: none; padding: 0; }
+  &__meta { font-size: 0.78em; color: $text-mid; margin: 0 0 0.6em; }
+  &__desc { font-size: 0.88em; margin: 0 0 1em; }
+  .btn { margin-top: auto; align-self: flex-start; }
+}
+
+.ap-events__note { font-size: 0.9em; color: $text-mid; margin: 0 0 1rem; }
+.layout--home .archive__subtitle { display: none; } // theme's generic "Recent Posts" label
+
+// -- J. Round-2 audit fixes -----------------------------------
+// Section/feature titles must not inherit the generic h2 top margin
+.page__content .ap-section__title,
+.page__content .ap-episode-feature__title { margin-top: 0.15em; border-bottom: none; padding-bottom: 0; }
+
+// Centre the reading column inside the centred page
+.layout--single .page .page__inner-wrap { float: none; margin-inline: auto; }
+
+// Card grids: 2 columns by default (no orphans for 2/4 cards); opt into 3
+.ap-grid {
+  grid-template-columns: 1fr;
+  @media (min-width: 37.5em) { grid-template-columns: repeat(2, 1fr); }
+  &--3 { @media (min-width: 48em) { grid-template-columns: repeat(3, 1fr); } }
+}
+.feature__wrapper .feature__item .archive__item-body p:last-child { padding-top: 0.9em; }
+
+// -- K. Merged About page: section links + guidelines disclosure --
+.ap-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 2rem;
+  padding: 0.75rem 0;
+  background: $cream;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.35em 1em;
+    border: 2px solid $primary-red;
+    border-radius: 999px;
+    color: $primary-red;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-decoration: none;
+    &:visited { color: $primary-red; }
+    &:hover, &:focus-visible { background: $primary-red; color: $on-red; }
+  }
+
+  @media (min-width: 56.25em) {
+    position: sticky;
+    top: 70px;
+    z-index: 15;
+  }
+}
+// Headings need extra clearance when the sub-nav is sticky
+@media (min-width: 56.25em) {
+  .layout--single .page__content h2[id] { scroll-margin-top: 140px; }
+}
+
+.ap-details {
+  @include card;
+  margin: 2.5rem 0 0;
+  padding: 0 1.25rem;
+
+  summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: 700;
+    color: $primary-red;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "+"; font-size: 1.4em; line-height: 1; }
+  }
+  &[open] summary::after { content: "\2212"; }
+  &[open] { padding-bottom: 1rem; }
+}
+
+// -- L. Join: highlighted menu button + numbered steps --
+.greedy-nav,
+.greedy-nav .visible-links { align-items: center; }   // one centre line for logo, links, pill, hamburger
+
+.greedy-nav .visible-links .masthead__menu-item a[href$="/join/"] {
+  background: #fff;
+  color: $primary-red;
+  border-radius: 999px;
+  padding: 0.35em 1.1em;
+  line-height: 1.2;
+  font-weight: 700;
+  &::before { display: none; }          // no underline animation
+  &:hover, &:focus-visible { background: $cream-dark; color: $primary-red-dk; }
+}
+// In the phone dropdown (cream background) a white pill would vanish
+.greedy-nav .hidden-links a[href$="/join/"] {
+  background: $primary-red;
+  color: $on-red;
+  border-radius: 999px;
+  &:hover { background: $primary-red-dk; color: $on-red; }
+}
+.greedy-nav .visible-links .masthead__menu-item:has(a[href$="/join/"]) { margin-inline-start: 0.5rem; }
+
+.ap-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  @media (min-width: 48em) { grid-template-columns: repeat(3, 1fr); }
+
+  li {
+    @include card;
+    counter-increment: step;
+    position: relative;
+    margin: 0;
+    padding: 1.5rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    &::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 2.2rem; height: 2.2rem;
+      margin-bottom: 0.75rem;
+      border-radius: 50%;
+      background: $primary-red;
+      color: $on-red;
+      font-weight: 800;
+    }
+  }
+  h3 { margin: 0 0 0.35em; color: $primary-red; font-size: 1.05em; }
+  p { margin: 0 0 0.9em; font-size: 0.9em; color: $text-mid; flex: 1; }
+  a { font-weight: 700; font-size: 0.9em; color: $primary-red; }
+  a::after { content: " \2192"; }
+}
+.greedy-nav .visible-links .masthead__menu-item:has(a[href$="/join/"]),
+.ap-footer-nav li:has(a[href$="/join/"]) { order: 99; }
+.ap-footer-nav ul, ul.ap-footer-nav { display: flex; flex-wrap: wrap; }
+
+
+// -- M. Round 2 audit fixes --
+// F2: card rows: at most 3 per row, centred, no half-empty rows
+.grid__wrapper,
+.entries-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+
+  .grid__item {
+    flex: 0 1 calc((100% - 2.5rem) / 3);
+    min-width: 200px;
+  }
+}
+// F3: "You may also enjoy" follows the 760px reading column
+@media (min-width: 64em) {
+  .layout--single .page__related {
+    float: none;
+    clear: both;
+    width: auto;
+    max-width: 760px;
+    margin-inline: auto;
+    padding-inline: 1em;
+  }
+}
+.page__related .grid__item { flex-basis: calc((100% - 2.5rem) / 3); max-width: 280px; }
+.page__related .archive__item-teaser img { aspect-ratio: 16 / 10; object-fit: cover; }
+// News archive: drop the theme's reserved sidebar space so cards centre
+@media (min-width: 64em) {
+  .layout--home .archive { float: none; width: auto; padding-inline-end: 0; }
+}
+// Related posts line up under their heading
+.page__related .grid__wrapper { justify-content: flex-start; }
+// Date is shown under the title; drop the duplicate "Updated" line
+footer.page__meta .page__date { display: none; }
+.ap-card__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }

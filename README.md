@@ -25,17 +25,26 @@ ai-pilipinas/
 ## Local Development
 
 ### Prerequisites
-- Ruby 3.x
-- Bundler (`gem install bundler`)
+- Ruby 3.3 (Ruby 4.x is too new for the `github-pages` gem): `brew install ruby@3.3`
+- Bundler (ships with Ruby)
 
 ### Setup
 
 ```bash
+export PATH=/opt/homebrew/opt/ruby@3.3/bin:$PATH
+bundle config set --local path vendor/bundle
 bundle install
 bundle exec jekyll serve
 ```
 
 Then open [http://localhost:4000](http://localhost:4000).
+
+### Editing content
+
+- **Events** live in `_data/events.yml`; the homepage and Events page update automatically and sort into Upcoming/Past by date.
+- Mark anything unconfirmed with `draft: true`: it shows in local preview with a "Draft" badge but is hidden on the live site (`JEKYLL_ENV=production`).
+- **News** = files in `_posts/` named `YYYY-MM-DD-title.md`.
+- Styles: `assets/css/main.scss` (brand colours are defined at the top).
 
 ## Deployment (GitHub Pages)
 

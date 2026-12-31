@@ -6,42 +6,35 @@ categories:
 tags:
   - welcome
   - community
-excerpt: "We're officially online. Here's who we are, what we're building, and how you can be part of it."
+excerpt: "Who we are, what we're building, and how you can be part of it."
 header:
-  teaser: /assets/images/post-welcome-teaser.jpg
+  teaser: /assets/images/feature-community.jpg
 ---
 
 **Mabuhay, and welcome to AI Pilipinas!**
 
-This is the beginning of something we've been building for a long time — a home on the web for the Filipino AI community.
+This site is our home on the web: a place to find our events, programs and stories from the Filipino AI community.
 
-## Who We Are
+## Who we are
 
-AI Pilipinas is a community of Filipino practitioners, researchers, students, and enthusiasts united by a belief: that AI should work for Filipinos, and that Filipinos should help shape how AI evolves globally.
+AI Pilipinas is a community of Filipino developers, researchers, students and enthusiasts who share one belief: AI should work for Filipinos, and Filipinos should help shape how AI evolves.
 
-We started as a group chat. We've grown into a nationwide network. And now we have a proper home.
+Our mission is to advance AI in the Philippines by helping people upskill, bridging academia and industry, and sharing the latest developments with our community.
 
-## What We're Building
+## What you'll find here
 
-This site is the hub for everything AI Pilipinas:
+- **[About](/about/):** who we are, what we do, and how to reach us
+- **[Events](/events/):** meetups, workshops and chapter events
+- **[Podcast](/podcast/):** Lessons from the Field, conversations with Filipino builders
+- **[Join](/join/):** follow us, come to an event, or volunteer
+- **[News](/news/):** recaps and updates from across our chapters
 
-- **Programs and learning tracks** — free resources to help Filipinos level up in AI
-- **Events** — from intimate local meetups to the annual AI Pilipinas Summit
-- **News and insights** — AI developments through a Filipino lens
-- **Community** — how to connect with fellow Filipino AI enthusiasts wherever you are
+## How to get involved
 
-## How to Get Involved
+1. **Follow us** on [Facebook](https://www.facebook.com/aipilipinas) for announcements.
+2. **Come to an event.** Check our [Events page](/events/).
+3. **Volunteer, speak or partner with us.** [Send us a message](/about/#contact).
 
-1. **Join the community** — [Facebook Group](https://facebook.com/groups/aipilipinas) or [Discord](https://discord.gg/aipilipinas)
-2. **Follow us** for updates — [Facebook](https://facebook.com/aipilipinas), [Twitter/X](https://twitter.com/aipilipinas), [LinkedIn](https://linkedin.com/company/aipilipinas)
-3. **Attend an event** — check our [Events page](/events/)
-4. **Explore programs** — see what's coming on our [Programs page](/programs/)
-5. **Share this site** with a Filipino who should know about us
+*Tara, sama-sama nating palaguin ang AI sa Pilipinas.* 🇵🇭
 
----
-
-This is day one. We're excited to build this together.
-
-*Sama-sama tayong magtutulungan.* 🇵🇭
-
-— The AI Pilipinas Team
+The AI Pilipinas team

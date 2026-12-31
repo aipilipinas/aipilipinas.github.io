@@ -2,67 +2,30 @@
 title: "Events"
 layout: single
 permalink: /events/
+classes: wide
 header:
-  overlay_color: "#8B1A1A"
-  overlay_filter: "0.5"
+  overlay_image: /assets/images/feature-events.jpg
+  overlay_filter: "linear-gradient(135deg, rgba(139, 26, 26, 0.9), rgba(107, 18, 18, 0.75))"
+excerpt: "Meetups, workshops and chapter events. Sign up on Luma, and hear about them first on Facebook."
 ---
 
-From intimate community meetups to large-scale conferences, AI Pilipinas brings Filipinos together around AI — all year round.
+Our events are free and open to everyone, beginners included. Sign up on Luma: each chapter has its own calendar.
 
-## Upcoming Events
+<a class="btn btn--primary" href="https://luma.com/user/aipilipinas" target="_blank" rel="noopener"><i class="far fa-calendar-check"></i> Manila events</a>
+<a class="btn btn--primary" href="https://luma.com/aicebucommunity" target="_blank" rel="noopener"><i class="far fa-calendar-check"></i> Cebu events</a>
 
-### 🗓️ AI Pilipinas Summit 2025
-**Date:** August 16, 2025 · 8:00 AM – 6:00 PM PHT  
-**Venue:** Manila, Philippines (venue TBA)  
-**Format:** In-person + Live stream
+<!-- Events are managed in _data/events.yml — edit that file, not this page. -->
 
-Our flagship annual event. A full-day conference bringing together Filipino AI researchers, practitioners, and leaders for keynotes, panels, workshops, and networking. Open to all.
+## Upcoming events
 
-[Register (free) →](/contact/)
+{% include events-list.html when="upcoming" %}
 
----
+## Past events
 
-### 🗓️ Monthly Meetup — Metro Manila
-**Date:** Last Saturday of every month · 2:00 PM PHT  
-**Venue:** Rotates across BGC, Makati, and Quezon City  
-**Format:** In-person
+{% include events-list.html when="past" %}
 
-Casual community hangout. A short talk or demo followed by open networking. Perfect for meeting fellow AI enthusiasts in the metro.
-
-[RSVP →](/contact/)
-
----
-
-### 🗓️ AI Pilipinas Hackathon 2025
-**Date:** October 11–12, 2025  
-**Venue:** Online + Regional hubs (Manila, Cebu, Davao)  
-**Format:** 24-hour hybrid hackathon
-
-Build AI-powered solutions for Filipino communities. Open to teams of 2–5. Prizes, mentorship, and exposure to partner companies.
-
-[Register your team →](/contact/)
-
----
-
-### 🗓️ Cebu AI Meetup
-**Date:** Third Friday of every month · 6:00 PM PHT  
-**Venue:** Cebu IT Park area  
-**Format:** In-person
-
-[RSVP →](/contact/)
-
----
-
-## Past Events
-
-We've hosted over 100 events across the Philippines since our founding. Recordings and materials from past events are shared in our community channels.
-
-[Join our community to access past event resources →](/community/)
-
----
-
-## Host or Sponsor an Event
-
-Want to co-host a meetup, sponsor the summit, or have us visit your university or company?
-
-[Get in touch →](/contact/)
+<div class="ap-cta">
+  <h2>Host or sponsor an event</h2>
+  <p>Want to co-host a meetup, support a chapter event, or have us visit your university or company?</p>
+  <a class="btn" href="/about/#contact">Get in touch</a>
+</div>

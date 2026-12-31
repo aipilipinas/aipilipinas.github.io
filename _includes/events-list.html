@@ -1,0 +1,41 @@
+{%- comment -%}
+  Lists events from _data/events.yml.
+  Params: when="upcoming" | "past"   limit=N (optional)
+          fallback="past" (optional): if nothing is upcoming, show recent past events instead
+  Drafts appear only when JEKYLL_ENV is not "production".
+{%- endcomment -%}
+{%- assign now = site.time | date: "%s" | plus: 0 -%}
+{%- assign show_drafts = false -%}
+{%- if jekyll.environment != "production" -%}{%- assign show_drafts = true -%}{%- endif -%}
+{%- assign sorted = site.data.events | sort: "date" -%}
+{%- if include.when == "past" -%}{%- assign sorted = sorted | reverse -%}{%- endif -%}
+{%- assign limit = include.limit | default: 99 | plus: 0 -%}
+{%- assign count = 0 -%}
+<div class="ap-events">
+{%- for e in sorted -%}
+  {%- if e.draft and show_drafts == false -%}{%- continue -%}{%- endif -%}
+  {%- assign is_past = false -%}
+  {%- if e.date -%}
+    {%- assign t = e.date | date: "%s" | plus: 0 -%}
+    {%- if t < now -%}{%- assign is_past = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- if include.when == "past" and is_past == false -%}{%- continue -%}{%- endif -%}
+  {%- if include.when != "past" and is_past -%}{%- continue -%}{%- endif -%}
+  {%- if count >= limit -%}{%- break -%}{%- endif -%}
+  {%- assign count = count | plus: 1 -%}
+  {% include event-card.html event=e past=is_past %}
+{%- endfor -%}
+{%- if count == 0 and include.fallback == "past" and include.when != "past" -%}
+  </div>
+  <p class="ap-events__note">Nothing scheduled yet. New events are announced first on our <a href="https://www.facebook.com/aipilipinas" target="_blank" rel="noopener">Facebook page</a>. Here's what we did recently:</p>
+  {% include events-list.html when="past" limit=include.limit %}
+{%- else -%}
+{%- if count == 0 -%}
+  <div class="ap-empty">
+    {%- if include.when == "past" -%}No past events yet.{%- else -%}
+    Nothing scheduled yet. New events are announced first on our <a href="https://www.facebook.com/aipilipinas" target="_blank" rel="noopener">Facebook page</a>, so follow us to catch the next one.
+    {%- endif -%}
+  </div>
+{%- endif -%}
+</div>
+{%- endif -%}

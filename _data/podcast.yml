@@ -1,0 +1,25 @@
+# _data/podcast.yml — "Lessons from the Field" podcast.
+# To publish a new episode, add an entry to the TOP of `episodes`
+# (newest first). The newest episode is featured on /podcast/.
+
+name: "Lessons from the Field"
+presenter: "AI Pilipinas presents"
+tagline: >-
+  Candid conversations with Filipino builders, engineers and community leaders
+  about what it really takes to grow a career and ship products in the age of AI.
+channel_url: "https://www.youtube.com/@regalandroid-yt"
+
+episodes:
+  - number: 1
+    title: "How to Stay Competitive as a Developer in the Age of AI"
+    youtube_id: "j0wUFJtX6ek"
+    date: 2026-10-02
+    duration: "24:25"
+    host: "Ralph Regalado"
+    guests:
+      - "Joshua de Guzman"
+      - "Sermil Matoto"
+    recorded_at: "Google I/O Connect China 2026"
+    summary: >-
+      In our first episode, Ralph sits down with Joshua and Sermil to talk about how
+      software developers can stay competitive as AI changes the way we build.

@@ -1,0 +1,28 @@
+{%- comment -%} Renders one event. Usage: {% include event-card.html event=e past=false %} {%- endcomment -%}
+{%- assign e = include.event -%}
+<article class="ap-event{% if include.past %} ap-event--past{% endif %}{% if e.draft %} ap-event--draft{% endif %}">
+  <div class="ap-event__date" aria-hidden="true">
+    {%- if e.date -%}
+      <span class="ap-event__month">{{ e.date | date: "%b" }}</span>
+      <span class="ap-event__day">{{ e.date | date: "%-d" }}</span>
+      <span class="ap-event__year">{{ e.date | date: "%Y" }}</span>
+    {%- else -%}
+      <span class="ap-event__recurring"><i class="fas fa-redo-alt"></i></span>
+      <span class="ap-event__month">Monthly</span>
+    {%- endif -%}
+  </div>
+  <div class="ap-event__body">
+    {%- if e.draft %}<span class="ap-badge ap-badge--draft">Draft · not live</span>{% endif -%}
+    {%- if e.chapter %}<span class="ap-badge">{{ e.chapter }}</span>{% endif %}
+    <h3 class="ap-event__title">{{ e.title }}</h3>
+    <p class="ap-event__meta">
+      <span><i class="far fa-calendar"></i>{% if e.date %}{{ e.date | date: "%B %-d, %Y" }}{% else %}{{ e.recurring }}{% endif %}</span>
+      {%- if e.time %}<span><i class="far fa-clock"></i>{{ e.time }}</span>{% endif -%}
+      {%- if e.venue %}<span><i class="fas fa-map-marker-alt"></i>{{ e.venue }}</span>{% endif -%}
+    </p>
+    {%- if e.description %}<p class="ap-event__desc">{{ e.description }}</p>{% endif -%}
+    {%- if e.url %}
+    <a class="btn {% if include.past %}btn--outline-red{% else %}btn--primary{% endif %} btn--small" href="{{ e.url | relative_url }}"{% if e.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ e.cta | default: "Details" }}</a>
+    {%- endif %}
+  </div>
+</article>

@@ -1,16 +1,16 @@
 # _data/navigation.yml
-# Top navigation bar links
+# Top navigation bar links (also reused as the footer page links)
+# "Join" is listed first so the theme never tucks it into the phone menu;
+# CSS (main.scss section L) displays it last, as a gold button.
 
 main:
+  - title: "Join"
+    url: /join/
   - title: "About"
     url: /about/
-  - title: "Programs"
-    url: /programs/
   - title: "Events"
     url: /events/
+  - title: "Podcast"
+    url: /podcast/
   - title: "News"
     url: /news/
-  - title: "Community"
-    url: /community/
-  - title: "Contact"
-    url: /contact/

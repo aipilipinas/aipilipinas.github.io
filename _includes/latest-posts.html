@@ -1,0 +1,6 @@
+{%- comment -%} Grid of the N most recent posts. Usage: {% include latest-posts.html limit=3 %} {%- endcomment -%}
+<div class="grid__wrapper">
+  {%- for post in site.posts limit: include.limit -%}
+    {% include archive-single.html type="grid" %}
+  {%- endfor -%}
+</div>

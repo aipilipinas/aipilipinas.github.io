@@ -1,0 +1,65 @@
+# _data/events.yml — single source of truth for events.
+# Shown on the homepage and the Events page. Events are sorted into
+# "Upcoming" / "Past" automatically by comparing `date` to build time.
+#
+# Fields:
+#   title        (required)
+#   date         YYYY-MM-DD — omit for recurring events and set `recurring` instead
+#   recurring    e.g. "Last Saturday of every month"
+#   time         e.g. "5:00 PM – 8:00 PM PHT"
+#   venue        free text
+#   chapter      e.g. "Cebu", "Metro Manila", "Online"
+#   description  one or two sentences
+#   url          registration / details link (Luma, Facebook event, etc.)
+#   cta          button label (default "Details")
+#   draft: true  → shown ONLY in local preview with a "Draft" badge,
+#                  hidden on the live (production) site. Use for anything
+#                  not yet confirmed.
+
+# ---------------------------------------------------------------
+# 2026 events: verified from each Luma page (title, date, time, venue, host)
+# ---------------------------------------------------------------
+
+# Source: https://luma.com/whhp9qqf
+- title: "Use Cases of AI in Real World Businesses"
+  date: 2026-09-05
+  time: "1:00 PM – 4:00 PM PHT"
+  venue: "DOST 7 Cebu Innovation Hub (Cebu iHUB), Cebu City"
+  chapter: "Cebu"
+  description: >-
+    An afternoon with three speakers on how AI is being used in real businesses,
+    run in partnership with DEVCON Cebu.
+  url: "https://luma.com/whhp9qqf"
+
+# Source: https://luma.com/oz1kt1rg
+- title: "AI Pilipinas Meetup #33: Claude Code Masterclass"
+  date: 2026-07-18
+  time: "1:30 PM – 4:30 PM PHT"
+  venue: "iACADEMY Nexus Campus, Makati City"
+  chapter: "Manila"
+  description: >-
+    A hands-on masterclass on Claude Code, Anthropic's AI coding tool, led by
+    Joshua De Guzman, for beginners and experienced engineers alike.
+  url: "https://luma.com/oz1kt1rg"
+
+# Source: https://luma.com/y2g1lc6y
+- title: "AI Pilipinas Manila: Meetup #32"
+  date: 2026-04-23
+  time: "7:00 PM – 8:30 PM PHT"
+  venue: "Online (Google Meet)"
+  chapter: "Manila"
+  description: >-
+    Sam Matuba on the "Operating System Pattern": how engineering teams can build
+    their own versioned AI workflows.
+  url: "https://luma.com/y2g1lc6y"
+
+# Source: https://luma.com/7hwgjc8q (the first AI Pilipinas Cebu meetup)
+- title: "Exploring Career Paths in the AI Space"
+  date: 2026-03-28
+  time: "1:00 PM – 3:00 PM PHT"
+  venue: "Online (Google Meet)"
+  chapter: "Cebu"
+  description: >-
+    Our first Cebu meetup: where roles in AI fit, what companies look for, and how
+    to position yourself, with an open Q&A.
+  url: "https://luma.com/7hwgjc8q"

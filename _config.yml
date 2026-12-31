@@ -6,10 +6,10 @@ remote_theme: "mmistakes/minimal-mistakes@4.28.0"
 # Site settings
 title: "AI Pilipinas"
 name: "AI Pilipinas"
-description: "Empowering Filipinos through Artificial Intelligence — community, education, and innovation."
-url: "https://aipilipinas.github.io"  # Replace with your GitHub username/org
+description: "A community of Filipino developers, researchers, students and enthusiasts advancing AI in the Philippines."
+url: "https://aipilipinas.ph"
 baseurl: ""  # Leave blank for user/org pages (USERNAME.github.io)
-repository: "aipilipinas/aipilipinas.github.io"  # Replace with your repo
+repository: "aipilipinas/aipilipinas.github.io"
 
 # Theme skin — we use a custom red/cream override (see assets/css/main.scss)
 minimal_mistakes_skin: "default"
@@ -25,37 +25,41 @@ timezone: "Asia/Manila"
 author:
   name: "AI Pilipinas"
   avatar: "/assets/images/ai-pilipinas-logo.png"
-  bio: "A community of Filipino AI practitioners, researchers, students, and enthusiasts."
+  bio: "A community advancing AI in the Philippines."
   location: "Philippines"
   links:
     - label: "Facebook"
       icon: "fab fa-fw fa-facebook"
-      url: "https://facebook.com/aipilipinas"
-    - label: "Twitter / X"
-      icon: "fab fa-fw fa-twitter"
-      url: "https://twitter.com/aipilipinas"
-    - label: "LinkedIn"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://linkedin.com/company/aipilipinas"
+      url: "https://www.facebook.com/aipilipinas"
+    - label: "AI Pilipinas Cebu"
+      icon: "fab fa-fw fa-facebook"
+      url: "https://www.facebook.com/AIPilipinasCebu"
+    - label: "Podcast"
+      icon: "fab fa-fw fa-youtube"
+      url: "/podcast/"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/aipilipinas"
-    - label: "Email"
-      icon: "fas fa-fw fa-envelope"
-      url: "mailto:hello@aipilipinas.org"
+
+# Hide the theme's own "Feed" link (replaced by "RSS" below)
+atom_feed:
+  hide: true
 
 # Footer links
 footer:
   links:
     - label: "Facebook"
       icon: "fab fa-fw fa-facebook"
-      url: "https://facebook.com/aipilipinas"
-    - label: "Twitter / X"
-      icon: "fab fa-fw fa-twitter"
-      url: "https://twitter.com/aipilipinas"
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/aipilipinas"
+      url: "https://www.facebook.com/aipilipinas"
+    - label: "AI Pilipinas Cebu"
+      icon: "fab fa-fw fa-facebook"
+      url: "https://www.facebook.com/AIPilipinasCebu"
+    - label: "Luma calendar"
+      icon: "far fa-fw fa-calendar-check"
+      url: "https://luma.com/user/aipilipinas"
+    - label: "RSS"
+      icon: "fas fa-fw fa-rss-square"
+      url: "/feed.xml"
 
 # Reading files
 include:
@@ -75,6 +79,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - CHANGELOG.md
+  - docs
 
 # Plugins (GitHub Pages whitelist)
 plugins:
@@ -83,6 +88,10 @@ plugins:
   - jekyll-gist
   - jekyll-feed
   - jekyll-include-cache
+  - jekyll-redirect-from
+
+# Clean post URLs: /news/2026/10/post-title/
+permalink: /news/:year/:month/:title/
 
 # Pagination
 paginate: 6
@@ -96,8 +105,9 @@ defaults:
       type: posts
     values:
       layout: single
-      author_profile: true
-      read_time: true
+      author_profile: false
+      read_time: false
+      show_date: true
       comments: false
       share: true
       related: true

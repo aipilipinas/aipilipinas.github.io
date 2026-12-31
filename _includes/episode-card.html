@@ -1,0 +1,21 @@
+{%- comment -%} One podcast episode. Usage: {% include episode-card.html ep=ep %} {%- endcomment -%}
+{%- assign ep = include.ep -%}
+{%- capture watch_url %}https://www.youtube.com/watch?v={{ ep.youtube_id }}{% endcapture -%}
+<article class="ap-episode">
+  <a class="ap-episode__thumb" href="{{ watch_url }}" target="_blank" rel="noopener" aria-label="Watch episode {{ ep.number }} on YouTube">
+    <img src="https://i.ytimg.com/vi/{{ ep.youtube_id }}/hqdefault.jpg" alt="" loading="lazy">
+  </a>
+  <div class="ap-episode__body">
+    <span class="ap-episode__num">Episode {{ ep.number }}</span>
+    <h3 class="ap-episode__title">{{ ep.title }}</h3>
+    <p class="ap-episode__meta">
+      <i class="far fa-calendar" aria-hidden="true"></i> {{ ep.date | date: "%B %-d, %Y" }}
+      · <i class="far fa-clock" aria-hidden="true"></i> {{ ep.duration }}
+    </p>
+    {%- if ep.guests %}
+    <p class="ap-episode__meta"><i class="fas fa-microphone" aria-hidden="true"></i> With {{ ep.guests | array_to_sentence_string }}</p>
+    {%- endif %}
+    <p class="ap-episode__desc">{{ ep.summary }}</p>
+    <a class="btn btn--primary btn--small" href="{{ watch_url }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Watch on YouTube</a>
+  </div>
+</article>
