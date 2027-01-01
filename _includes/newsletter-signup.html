@@ -1,0 +1,38 @@
+{%- comment -%}
+  Newsletter sign-up form.
+  Shown once, in the site footer (_includes/footer.html).
+  Usage: {% include newsletter-signup.html id="unique" variant="footer" title="…" text="…" %}
+  Posts to the Google Apps Script web app in site.newsletter.endpoint (see README "Newsletter").
+{%- endcomment -%}
+{%- assign nl = site.newsletter -%}
+{%- assign show = false -%}
+{%- if nl.enabled -%}
+  {%- if nl.endpoint != "" or jekyll.environment != "production" -%}{%- assign show = true -%}{%- endif -%}
+{%- endif -%}
+{%- if show -%}
+{%- assign fid = include.id | default: "nl" -%}
+<form class="ap-newsletter ap-newsletter--{{ include.variant | default: 'footer' }}" data-endpoint="{{ nl.endpoint }}" novalidate>
+  {%- if include.title %}<h3 class="ap-newsletter__title">{{ include.title }}</h3>{% endif -%}
+  {%- if include.text %}<p class="ap-newsletter__text">{{ include.text }}</p>{% endif %}
+  <div class="ap-newsletter__fields">
+    <div class="ap-newsletter__row">
+      <label class="visually-hidden" for="{{ fid }}-email">Email address</label>
+      <input class="ap-newsletter__input" id="{{ fid }}-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required maxlength="254">
+      <button class="btn ap-newsletter__btn" type="submit">
+        <span class="ap-spinner" aria-hidden="true"></span><span class="ap-newsletter__btn-label">Subscribe</span>
+      </button>
+    </div>
+    <p class="ap-newsletter__consent">Only AI Pilipinas updates. Unsubscribe anytime.</p>
+  </div>
+  <div class="ap-newsletter__done" hidden>
+    <p class="ap-newsletter__done-title"><span aria-hidden="true">✓</span> Almost done!</p>
+    <p>Check your inbox (and the Spam or Promotions folder) and click the link to confirm.</p>
+    <button class="ap-newsletter__again" type="button">Use a different email</button>
+  </div>
+  <div class="ap-newsletter__trap" aria-hidden="true">
+    <label for="{{ fid }}-website">Leave this empty</label>
+    <input id="{{ fid }}-website" type="text" name="website" tabindex="-1" autocomplete="off">
+  </div>
+  <p class="ap-newsletter__status" role="status" aria-live="polite"></p>
+</form>
+{%- endif -%}

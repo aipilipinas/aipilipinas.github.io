@@ -1,9 +1,10 @@
-{%- comment -%} Override of the Minimal Mistakes 4.28.0 footer: adds a row of page links above the social links. {%- endcomment -%}
+{%- comment -%} Override of the Minimal Mistakes 4.28.0 footer: page and social links on the left, newsletter sign-up on the right (below on phones), copyright along the bottom. {%- endcomment -%}
+<div class="ap-footer">
+<div class="ap-footer__main">
 <ul class="ap-footer-nav">
   {%- for item in site.data.navigation.main %}
   <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
   {%- endfor %}
-  <li><a href="{{ '/about/#contact' | relative_url }}">Contact</a></li>
 </ul>
 {% assign locale = include.locale | default: site.locale %}
 {% unless site.atom_feed.hide %}
@@ -31,4 +32,13 @@
 </div>
 {% endif %}
 
-<div class="page__footer-copyright">&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+</div>
+{%- capture nl_form %}{% include newsletter-signup.html variant="footer" id="nl-footer" title="Newsletter" text="Events, news and new podcast episodes." %}{% endcapture %}
+{%- if nl_form != "" %}
+<div class="ap-footer__newsletter">{{ nl_form }}</div>
+{%- endif %}
+<div class="ap-footer__bottom"><div class="page__footer-copyright">&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div></div>
+</div>
+{%- if site.newsletter.enabled %}
+<script src="{{ '/assets/js/newsletter.js' | relative_url }}" defer></script>
+{%- endif %}

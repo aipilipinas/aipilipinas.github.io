@@ -510,7 +510,7 @@ table {
   .page__footer-copyright { color: $cream-dark; }
 
   .social-icons {
-    .svg-inline--fa, .fab, .fas, svg { color: $on-red; fill: $on-red; }
+    .svg-inline--fa, .fab, .fas, .far, svg { color: $on-red; fill: $on-red; }
   }
 }
 
@@ -709,7 +709,18 @@ $space-section-sm: 2.5rem;
 // Program / contact cards reuse .ap-card; make text left-aligned and buttons sit at the bottom
 .ap-card { display: flex; flex-direction: column; }
 .ap-card .btn { margin-top: auto; align-self: flex-start; }
-.ap-card p + .btn { margin-top: 1em; }
+.ap-card > p:last-of-type { margin-bottom: 1em; }
+.ap-card .ap-card__actions .btn { margin-top: 0; }
+// Wide card: text on the left, action on the right (stacked on phones)
+.ap-card--wide {
+  margin: 0 0 2em;
+  @media (min-width: 48em) {
+    flex-direction: row; align-items: center; gap: 1.5em;
+    .ap-card__body { flex: 1; }
+    .ap-card__body p { margin-bottom: 0; }
+    > .btn { margin-top: 0; align-self: center; flex-shrink: 0; }
+  }
+}
 
 // -- H. Footer aligned with content, with page links -----------
 .page__footer {
@@ -1061,3 +1072,125 @@ footer.page__meta .page__date { display: none; }
   .btn { margin-top: auto; align-self: flex-start; }
 }
 .page__content .ap-project__title { margin: 0.2em 0 0.4em; font-size: 1.15em; border: none; padding: 0; }
+
+// -- O. Newsletter sign-up ------------------------------------
+form.ap-newsletter {                 // the theme gives every form a grey box
+  padding: 0;
+  background: transparent;
+  font-size: 1rem;
+  margin: 0;
+}
+.ap-newsletter {
+  .ap-newsletter__title { margin: 0 0 0.3em; font-size: 1.2rem; border: none; padding: 0; color: $primary-red; }
+  .ap-newsletter__text { margin: 0 0 0.8em; font-size: 0.95rem; }
+  &__row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  &__input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0.6em 1em;
+    border: 1px solid $cream-dark;
+    border-radius: 999px;
+    background: #fff;
+    color: $text-dark;
+    font-size: 0.95rem;
+    &:focus { outline: 3px solid $gold-accent; outline-offset: 1px; border-color: $primary-red; }
+    &[aria-invalid="true"] { border-color: $primary-red; box-shadow: 0 0 0 1px $primary-red; }
+    &[readonly] { opacity: 0.7; }
+  }
+  &__btn {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 0.5em;
+    margin: 0;
+    border-radius: 999px;
+    padding-inline: 1.4em;
+    background: $primary-red; color: $on-red;
+    &:hover { background: $primary-red-dk; color: $on-red; }
+    &:disabled { cursor: progress; opacity: 0.9; }
+  }
+  .ap-newsletter__consent { margin: 0.5em 0 0; font-size: 0.78rem; opacity: 0.85; }
+  .ap-newsletter__status { margin: 0.5em 0 0; font-size: 0.88rem; font-weight: 700; &:empty { display: none; } }
+  &.is-error .ap-newsletter__status { color: $primary-red; }
+  &__done {
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
+    background: #eef6ec;
+    border: 1px solid #b9d8b1;
+    color: #234d1f;
+    p { margin: 0 0 0.3em; font-size: 0.92rem; }
+  }
+  .ap-newsletter__done-title { font-weight: 800; font-size: 1rem; outline: none; }
+  &__again {
+    background: none; border: 0; padding: 0; margin: 0.2em 0 0;
+    color: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer;
+  }
+  &__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+}
+
+// Spinner shown while waiting (button and confirm/unsubscribe pages)
+.ap-spinner {
+  display: none;
+  width: 1em; height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ap-spin 0.7s linear infinite;
+  vertical-align: -0.15em;
+}
+.ap-newsletter.is-busy .ap-spinner,
+.ap-nl-action__msg .ap-spinner { display: inline-block; }
+@keyframes ap-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ap-spinner { animation-duration: 2s; } }
+
+// Footer: links on the left, newsletter on the right (stacked on phones)
+.ap-footer { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.ap-footer__newsletter {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.ap-footer__bottom {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  .page__footer-copyright { margin: 0; }
+}
+@media (max-width: 899px) {
+  .ap-footer-nav { row-gap: 0; }
+  .ap-footer-nav a,
+  .page__footer-follow .social-icons a { display: inline-block; padding-block: 0.45em; }
+}
+@media (min-width: 900px) {
+  .ap-footer { grid-template-columns: minmax(0, 1fr) minmax(260px, 390px); gap: 40px; align-items: start; }
+  .ap-footer__newsletter { padding-top: 0; border-top: 0; }
+}
+form.ap-newsletter--footer {
+  color: $on-red;
+  .ap-newsletter__title { color: $on-red; font-size: 0.85em; font-weight: 700; margin-bottom: 0.25em; }
+  .ap-newsletter__text { color: $cream-dark; font-size: 0.82rem; margin-bottom: 0.6em; }
+  .ap-newsletter__row { flex-wrap: nowrap; }
+  .ap-newsletter__input { border-color: transparent; font-size: 0.85rem; padding: 0.5em 0.9em; flex: 1 1 auto; width: auto; }
+  .ap-newsletter__btn.btn { background: $on-red; border: 0; color: $primary-red; font-size: 0.8rem;
+    &:hover { background: $gold-accent; color: $text-dark; } }
+  .ap-newsletter__consent { color: $cream-dark; font-size: 0.72rem; }
+  .ap-newsletter__status, &.is-error .ap-newsletter__status { color: $on-red; font-size: 0.8rem; }
+  .ap-newsletter__done { padding: 0.7rem 0.9rem; background: $cream-light; border-color: $cream-dark; color: $text-dark;
+    p { font-size: 0.82rem; color: $text-dark; } }
+  .ap-newsletter__done-title span { color: #2e7d32; }
+  .ap-newsletter__again { color: $primary-red; }
+  &.is-error .ap-newsletter__status::before { content: "\26A0\FE0E"; margin-right: 0.4em; }
+}
+
+// Confirm / unsubscribe pages: one centred card
+.ap-nl-action-page .page__title { text-align: center; }
+.ap-nl-action-page .page__content { min-height: 40vh; }
+.ap-nl-action { max-width: 540px; margin: 0.5rem auto 2rem; }
+.ap-nl-action__card {
+  @include card;
+  padding: 1.75rem 1.5rem;
+  border-top: 3px solid $primary-red;
+  text-align: center;
+  h2 { margin: 0 0 0.4em; color: $primary-red; border: none; padding: 0; outline: none; font-size: 1.35em; }
+  p { margin: 0 0 1em; }
+  .btn { margin: 0.25rem; }
+}
+.ap-nl-action__msg { color: $text-mid; font-weight: 600; margin: 0.5rem 0 !important; }

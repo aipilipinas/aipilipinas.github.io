@@ -1,0 +1,58 @@
+{%- comment -%}
+  Newsletter confirm / unsubscribe page body. Usage: {% include newsletter-action.html action="confirm|unsub" %}
+  Emails link here (not to script.google.com, which breaks for people signed into
+  several Google accounts). This page asks the Google script in the background.
+{%- endcomment -%}
+<div class="ap-nl-action" data-action="{{ include.action }}" data-endpoint="{{ site.newsletter.endpoint }}">
+  <div class="ap-nl-action__card">
+    <p class="ap-nl-action__msg" data-state="loading" role="status"><span class="ap-spinner" aria-hidden="true"></span> {% if include.action == "unsub" %}Unsubscribing…{% else %}Confirming your subscription…{% endif %}</p>
+
+    <div data-state="confirmed" hidden>
+      <h2>You're subscribed!</h2>
+      <p>Thanks for joining the AI Pilipinas newsletter. We'll email you about events, news and new podcast episodes.</p>
+      <a class="btn btn--primary" href="{{ '/events/' | relative_url }}">See upcoming events</a>
+      <a class="btn btn--outline-red" href="{{ '/news/' | relative_url }}">Read the news</a>
+    </div>
+
+    <div data-state="unsubscribed" hidden>
+      <h2>You've been unsubscribed</h2>
+      <p>You won't receive AI Pilipinas newsletters anymore. Changed your mind? You can subscribe again with the form at the bottom of this page.</p>
+    </div>
+
+    <div data-state="not_found" hidden>
+      <h2>This link is no longer valid</h2>
+      <p>It may have been used already, or the subscription was removed. You can subscribe again with the form at the bottom of this page.</p>
+    </div>
+
+    <div data-state="error" hidden>
+      <h2>Something went wrong</h2>
+      <p>We couldn't reach our newsletter service. Please check your connection and try again, or message us on <a href="https://m.me/aipilipinas">Facebook</a>.</p>
+      <button class="btn btn--primary ap-nl-action__retry" type="button">Try again</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.querySelector('.ap-nl-action');
+  if (!root) return;
+  var action = root.getAttribute('data-action');
+  var endpoint = root.getAttribute('data-endpoint');
+  var token = new URLSearchParams(location.search).get('t') || '';
+  function show(state) {
+    root.querySelectorAll('[data-state]').forEach(function (el) { el.hidden = el.getAttribute('data-state') !== state; });
+    var h = root.querySelector('[data-state="' + state + '"] h2');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+  }
+  function run() {
+    if (!token || !endpoint) { show('not_found'); return; }
+    show('loading');
+    var url = endpoint + '?a=' + encodeURIComponent(action) + '&t=' + encodeURIComponent(token) + '&format=json';
+    fetch(url, { credentials: 'omit' })        // no Google cookies → no account-switch redirect
+      .then(function (r) { return r.json(); })
+      .then(function (d) { show(d && d.ok ? d.state : 'not_found'); })
+      .catch(function () { show('error'); });
+  }
+  root.querySelector('.ap-nl-action__retry').addEventListener('click', run);
+  run();
+})();
+</script>
