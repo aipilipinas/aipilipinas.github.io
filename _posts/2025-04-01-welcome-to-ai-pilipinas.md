@@ -13,7 +13,7 @@ header:
 
 **Mabuhay, and welcome to AI Pilipinas!**
 
-This site is our home on the web: a place to find our events, programs and stories from the Filipino AI community.
+This site is our home on the web: a place to find our events and stories from the Filipino AI community.
 
 ## Who we are
 
@@ -25,7 +25,6 @@ Our mission is to advance AI in the Philippines by helping people upskill, bridg
 
 - **[About](/about/):** who we are, what we do, and how to reach us
 - **[Events](/events/):** meetups, workshops and chapter events
-- **[Podcast](/podcast/):** Lessons from the Field, conversations with Filipino builders
 - **[Join](/join/):** follow us, come to an event, or volunteer
 - **[News](/news/):** recaps and updates from across our chapters
 

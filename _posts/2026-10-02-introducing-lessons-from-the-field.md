@@ -12,7 +12,7 @@ AI Pilipinas has a podcast. **Lessons from the Field** is a series of candid con
 
 {% include video id="j0wUFJtX6ek" provider="youtube" %}
 
-Host **Ralph Regalado** sits down with **Joshua de Guzman** and **Sermil Matoto** to talk about how software developers can stay competitive as AI changes the way we build. The episode was recorded at Google I/O Connect China 2026 and runs 24 minutes.
+Host **Ralph Regalado** sits down with **Joshua De Guzman** and **Sermil Matoto** to talk about how software developers can stay competitive as AI changes the way we build. The episode was recorded at Google I/O Connect China 2026 and runs 24 minutes.
 
 ## Listen and suggest a guest
 

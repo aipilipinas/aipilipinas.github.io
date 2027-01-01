@@ -9,7 +9,7 @@ header:
     - label: "Follow us on Facebook"
       url: "https://www.facebook.com/aipilipinas"
     - label: "Volunteer with us"
-      url: "#volunteer"
+      url: "/join/#volunteer"
 excerpt: "Free to join, open to every Filipino curious about AI. Beginners are welcome."
 ---
 
@@ -39,7 +39,7 @@ excerpt: "Free to join, open to every Filipino curious about AI. Beginners are w
   <div class="ap-card">
     <i class="fab fa-facebook ap-card__icon"></i>
     <h3>AI Pilipinas</h3>
-    <p>Announcements, event news and community updates.</p>
+    <p>Our main page and Manila chapter updates.</p>
     <a class="btn btn--outline-red btn--small" href="https://www.facebook.com/aipilipinas" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Follow</a>
   </div>
   <div class="ap-card">
@@ -66,7 +66,7 @@ AI Pilipinas is run by volunteers. Pick what suits you; no title or credentials 
 <div class="ap-grid">
   <div class="ap-card">
     <i class="fas fa-calendar-alt ap-card__icon"></i>
-    <h3>Event organiser</h3>
+    <h3>Event organizer</h3>
     <p>Plan and run meetups and workshops: venues, speakers, sign-ups and the day itself.</p>
   </div>
   <div class="ap-card">
@@ -95,7 +95,7 @@ AI Pilipinas is run by volunteers. Pick what suits you; no title or credentials 
 
 ## Start a chapter in your city {#start-a-chapter}
 
-Don't see a chapter near you? Start one. We'll support new chapter leads with guidance, speakers and a connection to the wider community. [Message us](https://m.me/aipilipinas) with your city and who you'd organise with.
+Don't see a chapter near you? Start one. We'll support new chapter leads with guidance, speakers and a connection to the wider community. [Message us](https://m.me/aipilipinas) with your city and who you'd organize with.
 
 <details class="ap-details" id="guidelines">
   <summary>Community guidelines</summary>

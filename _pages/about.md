@@ -60,25 +60,33 @@ We believe the future of AI in the Philippines should be shaped by Filipinos, no
 
 AI Pilipinas grows through local chapters run by volunteers.
 
-<div class="ap-grid ap-grid--3">
+<div class="ap-grid">
   <div class="ap-card">
     <i class="fas fa-map-marker-alt ap-card__icon"></i>
-    <h3>Metro Manila</h3>
+    <h3>Manila</h3>
     <p>Meetups in Metro Manila and online, including a hands-on Claude Code masterclass in Makati.</p>
-    <a class="btn btn--outline-red btn--small" href="https://luma.com/user/aipilipinas" target="_blank" rel="noopener">Event calendar</a>
+    <div class="ap-card__actions">
+      <a class="btn btn--outline-red btn--small" href="https://www.facebook.com/aipilipinas" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> AI Pilipinas page</a>
+      <a class="btn btn--outline-red btn--small" href="https://luma.com/user/aipilipinas" target="_blank" rel="noopener"><i class="far fa-calendar-check"></i> Events</a>
+    </div>
   </div>
   <div class="ap-card">
     <i class="fas fa-map-marker-alt ap-card__icon"></i>
     <h3>Cebu</h3>
-    <p>Meetups in Cebu City and online, starting with our first meetup in March 2026 and an afternoon at Cebu iHUB with DEVCON Cebu.</p>
-    <a class="btn btn--outline-red btn--small" href="https://www.facebook.com/AIPilipinasCebu" target="_blank" rel="noopener">Visit chapter page</a>
+    <p>Meetups in Cebu City and online, including our first meetup in March 2026 and an afternoon at Cebu iHUB with DEVCON Cebu.</p>
+    <div class="ap-card__actions">
+      <a class="btn btn--outline-red btn--small" href="https://www.facebook.com/AIPilipinasCebu" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Chapter page</a>
+      <a class="btn btn--outline-red btn--small" href="https://luma.com/aicebucommunity" target="_blank" rel="noopener"><i class="far fa-calendar-check"></i> Events</a>
+    </div>
   </div>
-  <div class="ap-card">
-    <i class="fas fa-plus-circle ap-card__icon"></i>
-    <h3>Your city?</h3>
+</div>
+
+<div class="ap-card ap-card--wide">
+  <div class="ap-card__body">
+    <h3><i class="fas fa-plus-circle" aria-hidden="true"></i> Your city?</h3>
     <p>Want to start a chapter? We'll support new leads with guidance, speakers and a connection to the wider community.</p>
-    <a class="btn btn--outline-red btn--small" href="/join/#start-a-chapter">Start a chapter</a>
   </div>
+  <a class="btn btn--outline-red btn--small" href="/join/#start-a-chapter">Start a chapter</a>
 </div>
 
 ## Our values {#values}
@@ -99,15 +107,13 @@ Joining is free, and beginners are welcome. Follow us, come to an event, or volu
 
 ## Contact {#contact}
 
-The fastest way to reach us is a message on Facebook.
-
-<!-- TODO: add a contact email here once a real address is confirmed (e.g. on the aipilipinas.ph domain). -->
+Email us at [aipilipinas.org@gmail.com](mailto:aipilipinas.org@gmail.com), or send a message on Facebook.
 
 <div class="ap-grid">
   <div class="ap-card">
     <i class="fab fa-facebook-messenger ap-card__icon"></i>
     <h3>AI Pilipinas</h3>
-    <p>General questions, partnerships, speaking requests and podcast guests.</p>
+    <p>General questions, partnerships, speaking requests, podcast guests and Manila events.</p>
     <a class="btn btn--primary btn--small" href="https://m.me/aipilipinas" target="_blank" rel="noopener">Message us</a>
   </div>
   <div class="ap-card">
@@ -121,10 +127,10 @@ The fastest way to reach us is a message on Facebook.
 To help us reply quickly, start your message with what it's about:
 
 <ul class="ap-icon-list">
-  <li><i class="fas fa-handshake"></i><span><strong>Partnership or sponsorship:</strong> your organisation and what you have in mind</span></li>
+  <li><i class="fas fa-handshake"></i><span><strong>Partnership or sponsorship:</strong> your organization and what you have in mind</span></li>
   <li><i class="fas fa-chalkboard-teacher"></i><span><strong>Speaker request:</strong> topic, audience, date and city</span></li>
   <li><i class="fas fa-microphone"></i><span><strong>Podcast:</strong> the story or guest you'd like to suggest</span></li>
-  <li><i class="fas fa-map-marker-alt"></i><span><strong>New chapter:</strong> your city and who you'd organise with</span></li>
+  <li><i class="fas fa-map-marker-alt"></i><span><strong>New chapter:</strong> your city and who you'd organize with</span></li>
   <li><i class="fas fa-hands-helping"></i><span><strong>Volunteering:</strong> how you'd like to help</span></li>
   <li><i class="fas fa-newspaper"></i><span><strong>Media:</strong> your outlet and deadline</span></li>
 </ul>

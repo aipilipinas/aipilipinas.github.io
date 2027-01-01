@@ -8,7 +8,7 @@
 #   recurring    e.g. "Last Saturday of every month"
 #   time         e.g. "5:00 PM – 8:00 PM PHT"
 #   venue        free text
-#   chapter      e.g. "Cebu", "Metro Manila", "Online"
+#   chapter      e.g. "Manila", "Cebu", "Online"
 #   description  one or two sentences
 #   url          registration / details link (Luma, Facebook event, etc.)
 #   cta          button label (default "Details")

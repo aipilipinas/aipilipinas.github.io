@@ -6,7 +6,7 @@ name: "Lessons from the Field"
 presenter: "AI Pilipinas presents"
 tagline: >-
   Real-life lessons about AI, and what it takes to learn it, from the Filipino
-  builders, engineers and community leaders who are building and using it.
+  engineers and community leaders building and using it.
 channel_url: "https://www.youtube.com/@regalandroid-yt"
 
 episodes:
@@ -17,7 +17,7 @@ episodes:
     duration: "24:25"
     host: "Ralph Regalado"
     guests:
-      - "Joshua de Guzman"
+      - "Joshua De Guzman"
       - "Sermil Matoto"
     recorded_at: "Google I/O Connect China 2026"
     summary: >-
