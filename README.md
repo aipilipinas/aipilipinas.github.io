@@ -177,10 +177,11 @@ Use the video ID, the part after `v=` in the YouTube link:
 
 | To change | Edit |
 |---|---|
+| Add a project (appears in the **Projects** menu dropdown and on `/projects/`) | [`_data/projects.yml`](_data/projects.yml): add one entry with `title`, `label` (short menu name), `url`, `description`, `image` |
 | Add a podcast episode (newest first; the newest is featured on `/podcast/`) | [`_data/podcast.yml`](_data/podcast.yml) |
-| Top menu and footer page links | [`_data/navigation.yml`](_data/navigation.yml) |
+| Top menu and footer page links (a `submenu:` line turns an item into a dropdown) | [`_data/navigation.yml`](_data/navigation.yml) |
 | Footer social links (Facebook, Luma, RSS) | `footer.links` in [`_config.yml`](_config.yml) |
-| About, Events, Join, Podcast pages | [`_pages/`](_pages/) |
+| About, Events, Join, Projects, Podcast pages | [`_pages/`](_pages/) |
 | Homepage | [`index.html`](index.html) |
 | Colours and layout | [`assets/css/main.scss`](assets/css/main.scss); brand colours are at the top |
 
@@ -227,13 +228,15 @@ aipilipinas/
 ├── _data/
 │   ├── events.yml         # Events (homepage + Events page)
 │   ├── podcast.yml        # Podcast episodes
+│   ├── projects.yml       # Projects (menu dropdown + Projects page)
 │   └── navigation.yml     # Top menu and footer page links
-├── _includes/             # Event cards, episode cards, footer
+├── _includes/             # Event cards, episode cards, footer, masthead (top menu with dropdown)
 ├── _pages/
 │   ├── about.md           # About (what we do, chapters, values, contact)
 │   ├── events.md
 │   ├── join.md
 │   ├── podcast.md
+│   ├── projects.md
 │   └── redirects/         # Old addresses (/programs/, /community/, /contact/)
 ├── _posts/                # News posts: YYYY-MM-DD-title.md
 ├── _drafts/               # Unpublished posts

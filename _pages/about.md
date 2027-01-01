@@ -49,7 +49,7 @@ We believe the future of AI in the Philippines should be shaped by Filipinos, no
   <div class="ap-card">
     <i class="fas fa-microphone ap-card__icon"></i>
     <h3>Lessons from the Field</h3>
-    <p>Our podcast: candid conversations with Filipino builders about growing a career in the age of AI.</p>
+    <p>Our podcast: real-life lessons about AI, from the people building and using it.</p>
     <a class="btn btn--outline-red btn--small" href="/podcast/">Listen now</a>
   </div>
 </div>

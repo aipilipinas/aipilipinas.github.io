@@ -1,0 +1,80 @@
+{%- comment -%}
+  Override of the Minimal Mistakes 4.28.0 masthead. Only change: a menu item
+  with `submenu: <data file>` (see _data/navigation.yml) gets a dropdown built
+  from site.data[<data file>] — e.g. "Projects" lists _data/projects.yml.
+{%- endcomment -%}
+{% assign locale = include.locale | default: site.locale %}
+{% capture logo_path %}{{ site.logo }}{% endcapture %}
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        {% unless logo_path == empty %}
+          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
+        {% endunless %}
+        <a class="site-title" href="{{ '/' | relative_url }}">
+          {{ site.masthead_title | default: site.title | escape_once | strip }}
+          {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}
+        </a>
+        <ul class="visible-links">
+          {%- for link in site.data.navigation.main -%}
+            {%- if link.submenu -%}{%- assign subitems = site.data[link.submenu] -%}{%- endif -%}
+            <li class="masthead__menu-item{% if link.submenu %} has-submenu{% endif %}">
+              <a
+                href="{{ link.url | relative_url }}"
+                {% if link.description %} title="{{ link.description }}"{% endif %}
+                {% if link.target %} target="{{ link.target }}"{% endif %}
+              >{{ link.title }}</a>
+              {%- if link.submenu %}
+              <ul class="ap-submenu" aria-label="{{ link.title }}">
+                {%- for sub in subitems %}
+                <li><a href="{{ sub.url | relative_url }}" title="{{ sub.title | escape }}"{% if sub.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ sub.label | default: sub.title }}</a></li>
+                {%- endfor %}
+              </ul>
+              {%- endif %}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% if site.search == true %}
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>
+          <i class="fas fa-search"></i>
+        </button>
+        {% endif %}
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">{{ site.data.ui-text[locale].menu_label | default: "Toggle menu" }}</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script>
+  // Esc closes an open dropdown (it opens on hover and keyboard focus);
+  // it can open again once the pointer or focus leaves that menu item.
+  // Mark the current section (done here because the theme caches this
+  // masthead across pages). A sub-page like /podcast/ marks its parent.
+  (function () {
+    var path = location.pathname;
+    document.querySelectorAll('#site-nav .visible-links > li').forEach(function (li) {
+      var links = li.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        var href = links[i].getAttribute('href');
+        if (href && href.charAt(0) === '/' && href !== '/' && path.indexOf(href) === 0) {
+          li.classList.add('is-current'); li.querySelector('a').setAttribute('aria-current', 'page'); break;
+        }
+      }
+    });
+  })();
+  document.querySelectorAll('.has-submenu').forEach(function (li) {
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { li.classList.add('is-closed'); li.querySelector('a').focus(); }
+    });
+    li.addEventListener('mouseleave', function () { li.classList.remove('is-closed'); });
+    li.addEventListener('focusout', function (e) {
+      if (!li.contains(e.relatedTarget)) li.classList.remove('is-closed');
+    });
+  });
+</script>

@@ -6,7 +6,7 @@ classes: wide
 header:
   overlay_image: https://img.youtube.com/vi/j0wUFJtX6ek/maxresdefault.jpg
   overlay_filter: "linear-gradient(135deg, rgba(139, 26, 26, 0.9), rgba(107, 18, 18, 0.75))"
-excerpt: "AI Pilipinas presents a podcast about building a career and shipping products in the age of AI."
+excerpt: "Real-life lessons about AI, from the people building and using it."
 ---
 
 {%- assign show = site.data.podcast -%}

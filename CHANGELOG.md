@@ -1,5 +1,13 @@
 # Changelog
 
+## January 2027: "Projects" menu
+
+- **The "Podcast" menu item is now "Projects".** Hovering it (or tabbing to it with the keyboard) opens a dropdown that lists our projects; for now that's the podcast. Clicking "Projects" opens the new **Projects page** (`/projects/`), which shows a card per project and invites project ideas. On phones, the ☰ menu shows Podcast indented under Projects.
+- **Projects live in one file, `_data/projects.yml`.** Each entry appears in both the dropdown and the Projects page, so adding a future project is one entry (see the README).
+- **New podcast description** on the podcast page, the About page and the Projects page: "Real-life lessons about AI, from the people building and using it."
+- `/podcast/` keeps its address, so existing links still work.
+- Technical: the theme's top menu (`_includes/masthead.html`) is overridden to support dropdowns. The theme reuses one copy of the menu on every page, so a small script marks the current section.
+
 ## December 2026: site redesign, content rewrite and 2026 update
 
 The site keeps Jekyll, the Minimal Mistakes theme, the logo and the red, cream and gold look. This release:
