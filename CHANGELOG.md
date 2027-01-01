@@ -1,5 +1,25 @@
 # Changelog
 
+## January 2027: newsletter sign-up
+
+- **Newsletter sign-up in the footer of every page**: one simple form on the right, under the links on phones. It's the only place the form appears.
+- **Simpler footer:** page links, then Facebook, our email (aipilipinas.org@gmail.com) and RSS, with the copyright along the bottom. "Contact" was dropped from the footer links since the email is right there. The Cebu page and Luma calendar are still linked on the About and Join pages. The email is also on the About page's Contact section.
+- **Clear feedback when subscribing:** a spinner and "Subscribing…" while it works, then a green "Almost done! Check your inbox" panel, or a clear message if the email is invalid, sign-ups are busy or the connection fails. It asks only for an email address and includes a consent line ("We'll only use your email to send AI Pilipinas updates. Unsubscribe anytime.").
+- **Free, Google-based:** sign-ups are saved to a private Google Sheet through a Google Apps Script (`tools/newsletter/Code.gs`). Subscribers confirm by email (double opt-in), every email has a one-click unsubscribe link, and volunteers send issues from a **Newsletter** menu in the Sheet (test send, send to all, resume after Google's daily limit).
+- **Confirm and unsubscribe pages on our own site** (`/newsletter/confirm/`, `/newsletter/unsubscribe/`). The links in emails go there rather than to Google, because Google's own pages fail for people signed into several Google accounts.
+- **Spam and data protection:** strict email check; everything saved to the Sheet as plain text (blocks spreadsheet-formula attacks); hidden bot trap and "too fast" check; limits of 40 sign-ups a day and 10 per 10 minutes; at most one confirmation email a day per address; the script can only access its own Sheet; confirm/unsubscribe pages don't leak their links to other sites.
+- Setup and sending steps are in the README.
+- **Copy consistency pass:** one spelling for speaker names (Joshua De Guzman), the chapter is called "Manila" everywhere ("Metro Manila" only as a place), American spelling (organize, organization), official Luma event titles used word for word, the full Cebu venue name in posts, a clearer podcast tagline, and the same newsletter promise in the footer and on the confirmation page. The 2025 welcome post no longer mentions the podcast, which launched in 2026.
+- **Consistent chapter links:** the Metro Manila chapter's page is the main AI Pilipinas Facebook page. On About → Chapters, Metro Manila and Cebu sit side by side, each with a Facebook button ("AI Pilipinas page" for Manila, "Chapter page" for Cebu) and an Events button on Luma, with "Your city?" as a wide card below. Card buttons now line up along the bottom across About and Join. The Join and Contact sections say the main page covers Metro Manila. Fixed the Join page's "Volunteer with us" button, which went to the homepage instead of the Volunteer section.
+
+## January 2027: security hardening
+
+- **Content Security Policy** on every page: browsers refuse scripts from other sites and won't send data anywhere except this site and the newsletter script.
+- **Font Awesome pinned** to version 7.3.1 with an integrity hash, so a changed or compromised CDN file is blocked.
+- **`/.well-known/security.txt`** with a contact for reporting security problems.
+- **GitHub:** `master` is protected against force-pushes and deletion; secret scanning and push protection are on.
+- README "Security" section: account checklist (2FA, registrar lock), DMARC and CAA records, and how to update the policy and the Font Awesome pin.
+
 ## January 2027: "Projects" menu
 
 - **The "Podcast" menu item is now "Projects".** Hovering it (or tabbing to it with the keyboard) opens a dropdown that lists our projects; for now that's the podcast. Clicking "Projects" opens the new **Projects page** (`/projects/`), which shows a card per project and invites project ideas. On phones, the ☰ menu shows Podcast indented under Projects.

@@ -187,6 +187,90 @@ Use the video ID, the part after `v=` in the YouTube link:
 
 ---
 
+## Newsletter
+
+People subscribe with the form in the **footer of every page** (right side; under the links on phones). It lives in `_includes/footer.html`. Sign-ups go to a **private Google Sheet**, and volunteers send each issue from that Sheet with a mail-merge script. Each subscriber gets their own copy with a personal unsubscribe link, so nobody has to use BCC.
+
+- **The subscriber list** is the Google Sheet owned by the AI Pilipinas Google account. Share it only with organisers who send the newsletter. It holds personal data (email addresses), so don't download or forward it.
+- **The script** is [`tools/newsletter/Code.gs`](tools/newsletter/Code.gs). It lives in the Sheet's Apps Script editor; the copy here is for safekeeping and isn't part of the website.
+- **Sign-up flow:** the visitor enters their email → gets a "Please confirm" email → clicks the link → their row in the Sheet changes from `pending` to `confirmed`. Only confirmed subscribers receive issues.
+- **Confirm and unsubscribe links** in emails open pages on our website (`/newsletter/confirm/` and `/newsletter/unsubscribe/`), which talk to the Google script in the background. Links straight to script.google.com break for people signed into more than one Google account, so don't change the links to point there.
+
+### One-time setup
+
+1. Sign in to the **AI Pilipinas Google account** (the newsletter is sent from this account's Gmail).
+2. Create a new Google Sheet, for example "AI Pilipinas newsletter".
+3. Open **Extensions → Apps Script**, delete the sample code, paste all of `tools/newsletter/Code.gs`, and click **Save**.
+4. Back in the Sheet, reload the page. A **Newsletter** menu appears. Choose **Newsletter → Set up sheets (first time only)** and approve Google's permission prompt. This creates the `Subscribers`, `Issue` and `Log` tabs.
+5. In the Apps Script editor: **Deploy → New deployment → Select type: Web app**.
+   - Execute as: **Me** (the AI Pilipinas account)
+   - Who has access: **Anyone**
+   - Click **Deploy** and copy the **Web app URL** (it ends in `/exec`).
+6. Put that URL in [`_config.yml`](_config.yml) under `newsletter: endpoint:` and commit. The forms appear on the live site after the rebuild.
+7. Test it: subscribe with your own email, confirm, and check your row says `confirmed`.
+
+> **Changing the script later:** paste the new code, Save, then **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. Don't create a *new deployment*: that gives a different URL and the website forms would stop working until `_config.yml` is updated.
+
+### Sending an issue
+
+1. Open the **Issue** tab and fill in:
+   - **Issue ID**: a new value for every issue, for example `2027-02`. The script uses it to make sure nobody gets the same issue twice.
+   - **Subject**
+   - **Body**: plain text is fine; a blank line starts a new paragraph and links become clickable. You can also paste simple HTML.
+   - **Test recipient**: your own email.
+2. **Newsletter → Send test** and check the email on your phone and computer.
+3. **Newsletter → Send issue to subscribers** and confirm. The script emails each confirmed subscriber and adds an unsubscribe link automatically.
+4. To share a new News post, put its title, one or two sentences and the link in the body. For a roundup, list upcoming events (from the [Events page](https://aipilipinas.ph/events/)), new posts and new podcast episodes.
+
+**Daily limit:** Google lets a free Gmail account send about **100 emails a day** (about 1,500 with Google Workspace), and confirmation emails count toward it. If the limit is reached, sending stops safely and the `Log` tab shows how many are left. The next day, choose **Newsletter → Send remaining**. **Newsletter → Show emails left today** shows the current allowance.
+
+### Security checklist
+
+The script already blocks the common attacks: strict email check, values saved as plain text so nothing typed into the form can run as a spreadsheet formula, a hidden bot trap, a "too fast" check, and limits on sign-ups. Organisers still need to:
+
+- **Turn on 2-Step Verification** on the AI Pilipinas Google account.
+- **Share the Sheet only with named organisers.** Never use "Anyone with the link".
+- **Don't download** the list to personal devices or paste it into other tools.
+- **After updating the script**, redeploy (Deploy → Manage deployments → Edit → Version: New version → Deploy). If Google asks for permission again, approve it: the script only asks for access to this one Sheet (`@OnlyCurrentDoc`).
+
+**Sign-up limits:** at most **40 sign-ups a day** and **10 per 10 minutes** (they send confirmation emails, which count toward Gmail's daily limit). Beyond that, the form asks people to try again later and nothing is saved. Change `maxSignupsPerDay` and `maxSignupsPer10Min` in `SETTINGS` at the top of the script; keep the daily number well under 100 so there's room to send the newsletter.
+
+### Requests and privacy
+
+- **Someone asks to unsubscribe or be deleted:** set their Status to `unsubscribed`, or delete their row. Do it promptly; it's required under the Data Privacy Act.
+- **Never** copy subscriber emails into the To or CC field of a normal email.
+- **Turn the forms off:** set `newsletter: enabled: false` in `_config.yml`.
+- **If the list grows past a few hundred:** export the Sheet (File → Download → CSV) and import confirmed subscribers into a newsletter service such as Kit. Only the form's `endpoint` changes.
+
+## Security
+
+The site is static (no logins, no database), so the main risks are someone taking over an account that can change it, code loaded from other servers, and abuse of the newsletter form. AI tools make phishing and automated attacks cheaper, so keep these in place.
+
+### Accounts (do these once, and check every few months)
+
+- **GitHub:** every org member uses 2FA or a passkey, and the org setting **Require two-factor authentication** is on. `master` is protected against force-pushes and deletion; secret scanning and push protection are on.
+- **Google account** that owns the newsletter Sheet and sends the emails: passkey or 2-Step Verification, recovery codes stored offline.
+- **Domain registrar** (aipilipinas.ph): 2FA and **registrar lock** on.
+- **Facebook pages:** 2FA for every admin.
+- Treat any "urgent" message about these accounts (password reset, page violation, domain expiry) as phishing until you've checked it by signing in directly.
+
+### Domain email protection
+
+The domain only forwards email; it never sends any. These DNS records stop others from sending email that pretends to come from @aipilipinas.ph, and limit who can issue certificates for the domain:
+
+| Type | Host | Value |
+|---|---|---|
+| TXT | `_dmarc` | `v=DMARC1; p=reject; adkim=s; aspf=s` |
+| CAA | `@` | `0 issue "letsencrypt.org"` |
+
+### What the site does
+
+- **Content Security Policy** (`_includes/head/custom.html`): the browser only loads scripts from this site, styles and fonts from this site or jsDelivr, videos from youtube-nocookie.com, and only sends data to this site or the newsletter script (script.google.com). **Before embedding anything new** (a map, a form, another video site), add its address to the policy, or the browser will block it.
+- **Font Awesome is pinned** to an exact version with an integrity hash (`_includes/head.html`). To upgrade, change the version in both links and replace the hash with `sha384-` followed by the output of
+  `curl -s https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@VERSION/css/all.min.css | openssl dgst -sha384 -binary | openssl base64 -A`.
+- **Reporting a problem:** `/.well-known/security.txt` points security researchers to our email. Update its `Expires` date before it passes (currently 1 January 2028).
+- **Newsletter:** see "Security checklist" under Newsletter. If a flood of fake sign-ups uses up the daily limit, lower `maxSignupsPer10Min`, or add a free Cloudflare Turnstile check to the form.
+
 ## Content guidelines
 
 - **Only publish what can be verified.** Link the source, such as the Luma page or a Facebook post. Don't guess dates, venues or speaker names.
@@ -245,6 +329,7 @@ aipilipinas/
 │   ├── css/main.scss      # Brand colours and layout
 │   └── images/            # Site images (news photos in images/news/)
 ├── docs/                  # Change screenshots (not published on the site)
+├── tools/newsletter/      # Newsletter Google Apps Script (not published on the site)
 ├── index.html             # Homepage
 ├── CNAME                  # Custom domain: aipilipinas.ph
 └── CHANGELOG.md           # History of changes (not published on the site)
