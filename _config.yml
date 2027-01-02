@@ -118,6 +118,12 @@ defaults:
       layout: single
       author_profile: false
 
+# Visitor stats: Google Tag Manager, loaded only on the live site (the theme
+# skips it in local preview). The GA4 tag is set up inside the GTM container.
+analytics:
+  provider: "custom"
+  gtm_id: "GTM-5MJ5GKJS"
+
 # Newsletter sign-up (Google Sheet + Apps Script; see README "Newsletter").
 # endpoint = the Apps Script web app URL. While it's empty the form shows
 # only in local preview, never on the live site. enabled: false hides it everywhere.

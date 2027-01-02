@@ -1,5 +1,9 @@
 # Changelog
 
+## January 2027: visitor stats
+
+- **Google Tag Manager** (with Google Analytics set up inside it) counts visitors on the live site. It doesn't load in local preview or on the newsletter confirm/unsubscribe pages, and the security policy only allows Google's analytics addresses.
+
 ## January 2027: Programs and the AI Agents Masterclass
 
 - **"Projects" is now "Programs"** in the top menu, at `/programs/`. The dropdown lists the AI Agents Masterclass and the Podcast. Old `/projects/` links redirect to `/programs/`. The list lives in `_data/programs.yml` (renamed from `projects.yml`).

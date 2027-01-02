@@ -184,6 +184,7 @@ Use the video ID, the part after `v=` in the YouTube link:
 | Footer social links (Facebook, Luma, RSS) | `footer.links` in [`_config.yml`](_config.yml) |
 | About, Events, Join, Programs, Podcast pages | [`_pages/`](_pages/) |
 | Homepage | [`index.html`](index.html) |
+| Visitor stats (Google Tag Manager container ID) | `analytics.gtm_id` in [`_config.yml`](_config.yml). The GA4 tag itself is set up in Tag Manager |
 | Colours and layout | [`assets/css/main.scss`](assets/css/main.scss); brand colours are at the top |
 
 ---
@@ -253,6 +254,7 @@ The site is static (no logins, no database), so the main risks are someone takin
 - **Google account** that owns the newsletter Sheet and sends the emails: passkey or 2-Step Verification, recovery codes stored offline.
 - **Domain registrar** (both domains): 2FA, **registrar lock** and auto-renew on.
 - **Facebook pages:** 2FA for every admin.
+- **Google Tag Manager / Google Analytics:** give access only to organizers with 2FA. Anyone who can publish in Tag Manager can run scripts on the site.
 - Treat any "urgent" message about these accounts (password reset, page violation, domain expiry) as phishing until you've checked it by signing in directly.
 
 ### Domain email protection
@@ -274,6 +276,7 @@ Our domains only forward email; they never send any. These DNS records, on both 
 - **Content Security Policy** (`_includes/head/custom.html`): the browser only loads scripts from this site, styles and fonts from this site or jsDelivr, videos from youtube-nocookie.com, and only sends data to this site or the newsletter script (script.google.com). **Before embedding anything new** (a map, a form, another video site), add its address to the policy, or the browser will block it.
 - **Font Awesome is pinned** to an exact version with an integrity hash (`_includes/head.html`). To upgrade, change the version in both links and replace the hash with `sha384-` followed by the output of
   `curl -s https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@VERSION/css/all.min.css | openssl dgst -sha384 -binary | openssl base64 -A`.
+- **Visitor stats:** Google Tag Manager (container ID in `_config.yml` under `analytics`) loads only on the live site, never in local preview, and is turned off on the newsletter confirm/unsubscribe pages. Only Google's analytics addresses are allowed in the policy, so any other tag added in Tag Manager (for example an ad pixel) stays blocked until its address is added to the policy on purpose.
 - **Reporting a problem:** `/.well-known/security.txt` points security researchers to our email. Update its `Expires` date before it passes (currently 1 January 2028).
 - **Newsletter:** see "Security checklist" under Newsletter. If a flood of fake sign-ups uses up the daily limit, lower `maxSignupsPer10Min`, or add a free Cloudflare Turnstile check to the form.
 
