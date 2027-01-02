@@ -250,18 +250,23 @@ The site is static (no logins, no database), so the main risks are someone takin
 
 - **GitHub:** every org member uses 2FA or a passkey, and the org setting **Require two-factor authentication** is on. `master` is protected against force-pushes and deletion; secret scanning and push protection are on.
 - **Google account** that owns the newsletter Sheet and sends the emails: passkey or 2-Step Verification, recovery codes stored offline.
-- **Domain registrar** (aipilipinas.ph): 2FA and **registrar lock** on.
+- **Domain registrar** (both domains): 2FA, **registrar lock** and auto-renew on.
 - **Facebook pages:** 2FA for every admin.
 - Treat any "urgent" message about these accounts (password reset, page violation, domain expiry) as phishing until you've checked it by signing in directly.
 
 ### Domain email protection
 
-The domain only forwards email; it never sends any. These DNS records stop others from sending email that pretends to come from @aipilipinas.ph, and limit who can issue certificates for the domain:
+Our domains only forward email; they never send any. These DNS records, on both domains, stop others from sending email that pretends to come from our addresses, and limit who can issue certificates:
 
 | Type | Host | Value |
 |---|---|---|
 | TXT | `_dmarc` | `v=DMARC1; p=reject; adkim=s; aspf=s` |
 | CAA | `@` | `0 issue "letsencrypt.org"` |
+
+### Domains
+
+- **aipilipinas.ph** is the website. **aipilipinas.org** only redirects to it, from a small separate repo in this organization.
+- Both domains are verified in the organization's GitHub Pages settings. **Don't delete DNS records you don't recognize**, especially TXT records: some prove we own the domains or protect our email. Ask an organizer first.
 
 ### What the site does
 
