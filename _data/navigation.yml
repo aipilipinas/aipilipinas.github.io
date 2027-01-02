@@ -10,8 +10,8 @@ main:
     url: /about/
   - title: "Events"
     url: /events/
-  - title: "Projects"
-    url: /projects/
-    submenu: projects   # dropdown items come from _data/projects.yml
+  - title: "Programs"
+    url: /programs/
+    submenu: programs   # dropdown items come from _data/programs.yml
   - title: "News"
     url: /news/

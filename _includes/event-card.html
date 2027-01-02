@@ -21,6 +21,10 @@
       {%- if e.venue %}<span><i class="fas fa-map-marker-alt"></i>{{ e.venue }}</span>{% endif -%}
     </p>
     {%- if e.description %}<p class="ap-event__desc">{{ e.description }}</p>{% endif -%}
+    {%- if e.program and include.hide_program == nil -%}
+      {%- assign prog = site.data.programs | where: "url", e.program | first -%}
+      {%- if prog %}<p class="ap-event__program"><a href="{{ prog.url | relative_url }}">Part of {{ prog.title }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>{% endif -%}
+    {%- endif -%}
     {%- if e.url %}
     <a class="btn {% if include.past %}btn--outline-red{% else %}btn--primary{% endif %} btn--small" href="{{ e.url | relative_url }}"{% if e.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ e.cta | default: "Details" }}</a>
     {%- endif %}

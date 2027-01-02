@@ -1,5 +1,11 @@
 # Changelog
 
+## January 2027: Programs and the AI Agents Masterclass
+
+- **"Projects" is now "Programs"** in the top menu, at `/programs/`. The dropdown lists the AI Agents Masterclass and the Podcast. Old `/projects/` links redirect to `/programs/`. The list lives in `_data/programs.yml` (renamed from `projects.yml`).
+- **New program page: AI Agents Masterclass 2027** (`/programs/ai-agents-2027/`). It has the overview, the schedule of five Saturday sessions (January 16 to February 20) and the March 6 showcase, who it's for, what you need, the certificate rule, and Register buttons to Luma. Details follow the Luma page; the cover is the official masterclass art.
+- **Every session is on the Events page** too, with a "Part of AI Agents Masterclass 2027" link. The program page builds its schedule from the same entries in `_data/events.yml` (new `program:` field), so dates are edited in one place.
+
 ## January 2027: newsletter sign-up
 
 - **Newsletter sign-up in the footer of every page**: one simple form on the right, under the links on phones. It's the only place the form appears.

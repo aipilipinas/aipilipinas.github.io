@@ -1,0 +1,31 @@
+# _data/programs.yml — programs run by AI Pilipinas.
+# Each entry appears in the "Programs" dropdown in the top menu AND as a
+# card on /programs/. To add a program, add an entry here (give it its own
+# page in _pages/programs/ or link to an external site).
+#
+# Fields:
+#   title           (required) full name, shown on the card
+#   label           short name shown in the menu dropdown (defaults to title)
+#   url             page for the program, e.g. /podcast/ or https://…
+#   description     one sentence
+#   image           card image (path under /assets/images/ or a full URL)
+#   image_position  optional crop focus for the 16:9 card, e.g. "center 30%"
+#   cta             button label (default "Learn more")
+#
+# Events that belong to a program (e.g. masterclass sessions) stay in
+# _data/events.yml with `program: <url>` so they also show on /events/.
+
+- title: "AI Agents Masterclass 2027"
+  label: "AI Agents Masterclass"
+  url: /programs/ai-agents-2027/
+  description: "Five free online sessions on building AI agents, from the basics to deployment, plus a community showcase."
+  image: /assets/images/programs/ai-agents-2027.jpg
+  image_position: "center 38%"
+  cta: "See the program"
+
+- title: "Lessons from the Field"
+  label: "Podcast"
+  url: /podcast/
+  description: "Real-life lessons about AI, from the people building and using it."
+  image: https://img.youtube.com/vi/j0wUFJtX6ek/hqdefault.jpg
+  cta: "Listen now"

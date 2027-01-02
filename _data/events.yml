@@ -12,9 +12,83 @@
 #   description  one or two sentences
 #   url          registration / details link (Luma, Facebook event, etc.)
 #   cta          button label (default "Details")
+#   program      optional: the url of a program in _data/programs.yml, e.g.
+#                /programs/ai-agents-2027/. The card then links to that program,
+#                and the program page lists the event in its schedule.
 #   draft: true  → shown ONLY in local preview with a "Draft" badge,
 #                  hidden on the live (production) site. Use for anything
 #                  not yet confirmed.
+
+# ---------------------------------------------------------------
+# 2027: AI Agents Masterclass (program page: /programs/ai-agents-2027/)
+# Source: https://luma.com/0wwed9n2 (one registration covers every session)
+# ---------------------------------------------------------------
+
+- title: "AI Agents Masterclass 2027 · Session 1: What AI Agents Are"
+  date: 2027-01-16
+  time: "9:00 AM PHT"
+  venue: "Online (Google Meet)"
+  chapter: "Online"
+  description: >-
+    What AI agents are and how they work. A lecture, so there's nothing to install yet.
+  url: "https://luma.com/0wwed9n2"
+  cta: "Register"
+  program: /programs/ai-agents-2027/
+
+- title: "AI Agents Masterclass 2027 · Session 2: Your First Agent"
+  date: 2027-01-23
+  time: "9:00 AM PHT"
+  venue: "Online (Google Meet)"
+  chapter: "Online"
+  description: >-
+    Build your first agent with Python and Google's Agent Development Kit, and give it tools.
+  url: "https://luma.com/0wwed9n2"
+  cta: "Register"
+  program: /programs/ai-agents-2027/
+
+- title: "AI Agents Masterclass 2027 · Session 3: Multi-Agent Teams"
+  date: 2027-01-30
+  time: "9:00 AM PHT"
+  venue: "Online (Google Meet)"
+  chapter: "Online"
+  description: >-
+    Make several agents work together.
+  url: "https://luma.com/0wwed9n2"
+  cta: "Register"
+  program: /programs/ai-agents-2027/
+
+- title: "AI Agents Masterclass 2027 · Session 4: Memory"
+  date: 2027-02-13
+  time: "9:00 AM PHT"
+  venue: "Online (Google Meet)"
+  chapter: "Online"
+  description: >-
+    Give your agent memory.
+  url: "https://luma.com/0wwed9n2"
+  cta: "Register"
+  program: /programs/ai-agents-2027/
+
+- title: "AI Agents Masterclass 2027 · Session 5: Test and Deploy"
+  date: 2027-02-20
+  time: "9:00 AM PHT"
+  venue: "Online (Google Meet)"
+  chapter: "Online"
+  description: >-
+    Test your agent and deploy it.
+  url: "https://luma.com/0wwed9n2"
+  cta: "Register"
+  program: /programs/ai-agents-2027/
+
+- title: "AI Agents Masterclass 2027 · Showcase"
+  date: 2027-03-06
+  # time not announced yet on Luma; add it here when it is
+  venue: "Online (Google Meet)"
+  chapter: "Online"
+  description: >-
+    Participants demo the agents they built. Presenting is optional: submit your project for a chance to present.
+  url: "https://luma.com/0wwed9n2"
+  cta: "Register"
+  program: /programs/ai-agents-2027/
 
 # ---------------------------------------------------------------
 # 2026 events: verified from each Luma page (title, date, time, venue, host)

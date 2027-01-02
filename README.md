@@ -177,11 +177,12 @@ Use the video ID, the part after `v=` in the YouTube link:
 
 | To change | Edit |
 |---|---|
-| Add a project (appears in the **Projects** menu dropdown and on `/projects/`) | [`_data/projects.yml`](_data/projects.yml): add one entry with `title`, `label` (short menu name), `url`, `description`, `image` |
+| Add a program (appears in the **Programs** menu dropdown and on `/programs/`) | [`_data/programs.yml`](_data/programs.yml): add one entry with `title`, `label` (short menu name), `url`, `description`, `image`. Give it a page in [`_pages/programs/`](_pages/programs/) (copy `ai-agents-2027.md`) |
+| Sessions of a program (e.g. masterclass dates) | Add each one to [`_data/events.yml`](_data/events.yml) with `program:` set to the program's `url`. They show on the Events page with a "Part of…" link, and in the program page's schedule |
 | Add a podcast episode (newest first; the newest is featured on `/podcast/`) | [`_data/podcast.yml`](_data/podcast.yml) |
 | Top menu and footer page links (a `submenu:` line turns an item into a dropdown) | [`_data/navigation.yml`](_data/navigation.yml) |
 | Footer social links (Facebook, Luma, RSS) | `footer.links` in [`_config.yml`](_config.yml) |
-| About, Events, Join, Projects, Podcast pages | [`_pages/`](_pages/) |
+| About, Events, Join, Programs, Podcast pages | [`_pages/`](_pages/) |
 | Homepage | [`index.html`](index.html) |
 | Colours and layout | [`assets/css/main.scss`](assets/css/main.scss); brand colours are at the top |
 
