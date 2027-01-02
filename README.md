@@ -318,7 +318,7 @@ aipilipinas/
 ├── _data/
 │   ├── events.yml         # Events (homepage + Events page)
 │   ├── podcast.yml        # Podcast episodes
-│   ├── projects.yml       # Projects (menu dropdown + Projects page)
+│   ├── programs.yml       # Programs (menu dropdown + Programs page)
 │   └── navigation.yml     # Top menu and footer page links
 ├── _includes/             # Event cards, episode cards, footer, masthead (top menu with dropdown)
 ├── _pages/
@@ -326,8 +326,9 @@ aipilipinas/
 │   ├── events.md
 │   ├── join.md
 │   ├── podcast.md
-│   ├── projects.md
-│   └── redirects/         # Old addresses (/programs/, /community/, /contact/)
+│   ├── programs.md
+│   ├── programs/          # One page per program, e.g. ai-agents-2027.md
+│   └── redirects/         # Old addresses (/projects/, /community/, /contact/)
 ├── _posts/                # News posts: YYYY-MM-DD-title.md
 ├── _drafts/               # Unpublished posts
 ├── news/index.html        # News page (paginated)
